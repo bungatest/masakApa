@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MasakApa - Setup Kulkas Awal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Lora:ital,wght@1,400&amp;family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#6e5b44",
+                      "inverse-on-surface": "#f2f0ed",
+                      "secondary-container": "#f5dcbe",
+                      "outline-variant": "#c4c8bf",
+                      "secondary-fixed": "#f8dec1",
+                      "surface-bright": "#fbf9f6",
+                      "tertiary-container": "#3c2100",
+                      "surface-container-low": "#f5f3f0",
+                      "inverse-primary": "#b9ccb3",
+                      "surface": "#fbf9f6",
+                      "on-background": "#1b1c1a",
+                      "tertiary-fixed-dim": "#ffb86b",
+                      "surface-container-high": "#eae8e5",
+                      "primary-container": "#1c2b1a",
+                      "surface-dim": "#dbdad7",
+                      "on-tertiary-container": "#c47f2c",
+                      "outline": "#747871",
+                      "secondary-fixed-dim": "#dbc3a6",
+                      "on-primary-fixed-variant": "#3b4b38",
+                      "on-tertiary-fixed": "#2c1700",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed-variant": "#55442e",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "inverse-surface": "#30312f",
+                      "surface-container-highest": "#e4e2df",
+                      "on-surface-variant": "#444841",
+                      "background": "#fbf9f6",
+                      "primary-fixed-dim": "#b9ccb3",
+                      "on-primary-fixed": "#101f0f",
+                      "tertiary-fixed": "#ffdcbc",
+                      "on-error-container": "#93000a",
+                      "surface-variant": "#e4e2df",
+                      "on-primary": "#ffffff",
+                      "on-surface": "#1b1c1a",
+                      "on-primary-container": "#82937c",
+                      "primary": "#081607",
+                      "tertiary": "#200f00",
+                      "on-secondary-container": "#725f48",
+                      "on-tertiary-fixed-variant": "#683d00",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#efeeea",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#52634e",
+                      "primary-fixed": "#d5e8ce",
+                      "on-secondary-fixed": "#261907",
+                      "santan": "#F0EBE0",
+                      "jati-tua": "#3D2E1A"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px",
+                      "chip": "22px"
+              },
+              "spacing": {
+                      "xs": "8px",
+                      "margin-desktop": "32px",
+                      "lg": "40px",
+                      "unit": "8px",
+                      "xl": "64px",
+                      "md": "24px",
+                      "sm": "16px",
+                      "gutter": "16px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "body-md": ["DM Sans"],
+                      "body-lg": ["DM Sans"],
+                      "accent-italic": ["Lora"],
+                      "headline-sm": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "label-md": ["DM Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+              }
+      },
+          },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .chip-default {
+                @apply bg-surface border-[1.5px] border-outline-variant/30 text-on-surface rounded-chip flex items-center gap-2 px-4 py-2 transition-all duration-200 cursor-pointer font-label-md shadow-sm;
+            }
+            .chip-selected {
+                @apply bg-primary-container border-[1.5px] border-primary-container text-white rounded-chip flex items-center gap-2 px-4 py-2 transition-all duration-200 cursor-pointer font-label-md shadow-md;
+            }
+        }
+        
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .modal-enter {
+            opacity: 0;
+            transform: scale(0.95) translateY(10px);
+        }
+        .modal-enter-active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1), transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Accordion Styles */
+        .accordion-content {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out, padding 0.3s ease;
+            max-height: 1000px;
+            opacity: 1;
+            overflow: hidden;
+        }
+        .accordion-collapsed .accordion-content {
+            max-height: 0;
+            opacity: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-collapsed .accordion-icon {
+            transform: rotate(-180deg);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md overflow-hidden antialiased">
+<!-- Background Screen (Blurred/Dimmed) -->
+<main class="h-screen w-full relative">
+<div class="absolute inset-0 bg-surface-variant/40 backdrop-blur-sm z-40" id="modal-overlay"></div>
+<div class="w-full h-full bg-cover bg-center opacity-30" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCLMA5KNdx-OqY_Pf9JImIRAUVpq4DK8EEyyEq_dlq4Y8bvRKN7v3yfh1-vGyY_PFFhewRwhWBI31I3jlz-Z5eGbmj7Z3gyqJl_hKYMKiZWOzindvTAlSgC_ZS5F9yvM3U1j8MbuWT3aBothru0FYHUe5-lkgrBmWLxPMoZHrPx-FESzdtvJVpKmd1cQIQNlnq-eJepKpTFt82S-Mt_sRP2wU98pcK4ckD9a3GvJXt3E8e2lmMINTJAMcX9PD1h3Njcdkjt2g-OX17z');"></div>
+</main>
+
+<!-- Modal Form -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-margin-mobile md:p-0 pointer-events-none" id="modal-container">
+<div class="bg-surface-bright w-full max-w-3xl rounded-[28px] border-[1.5px] border-tertiary-container/15 shadow-[0_12px_36px_rgba(28,20,9,0.12)] pointer-events-auto flex flex-col max-h-[92vh] modal-enter" id="modal-content">
+<!-- Modal Header -->
+<div class="flex flex-col p-md border-b-[1.5px] border-secondary/10 shrink-0 bg-surface-bright rounded-t-[28px] z-10">
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="font-headline-md text-headline-md text-primary">Isi Kulkas Pertamamu</h2>
+        <button aria-label="Tutup" class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container" onclick="window.location.href='pilihminat.html'">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+    </div>
+    
+    <!-- Search Bar -->
+    <div class="relative w-full">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <span class="material-symbols-outlined text-on-surface-variant">search</span>
+        </div>
+        <input type="text" id="search-input" class="block w-full pl-12 pr-4 py-3 border-[1.5px] border-outline-variant/50 rounded-xl leading-5 bg-surface-container-lowest placeholder-on-surface-variant/50 focus:outline-none focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors font-body-md" placeholder="Cari ratusan bahan makanan..." onkeyup="filterIngredients()">
+    </div>
+</div>
+
+<!-- Modal Body (Scrollable Accordions) -->
+<div class="p-md flex-1 overflow-y-auto space-y-4 bg-surface-container-lowest/50" id="ingredient-list">
+    
+    <!-- Accordion: Protein -->
+    <section class="bg-surface-container-low border-[1.5px] border-outline-variant/30 rounded-xl overflow-hidden shadow-sm category-section">
+        <button class="w-full px-sm py-4 flex justify-between items-center text-left focus:outline-none hover:bg-surface-container transition-colors" onclick="this.parentElement.classList.toggle('accordion-collapsed')">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: 'FILL' 1;">set_meal</span>
+                <h3 class="font-headline-sm text-[18px] text-on-surface">Protein & Daging</h3>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant accordion-icon">expand_more</span>
+        </button>
+        <div class="accordion-content">
+            <div class="px-sm pb-5 pt-2 flex flex-wrap gap-2 chip-container">
+                <!-- Ratusan item disimulasikan -->
+                <button class="chip-default ingredient-btn" data-name="ayam potong" onclick="toggleChip(this)">Ayam Potong</button>
+                <button class="chip-default ingredient-btn" data-name="daging sapi" onclick="toggleChip(this)">Daging Sapi</button>
+                <button class="chip-default ingredient-btn" data-name="telur ayam" onclick="toggleChip(this)">Telur Ayam</button>
+                <button class="chip-default ingredient-btn" data-name="tahu putih" onclick="toggleChip(this)">Tahu Putih</button>
+                <button class="chip-default ingredient-btn" data-name="tempe" onclick="toggleChip(this)">Tempe</button>
+                <button class="chip-default ingredient-btn" data-name="ikan nila" onclick="toggleChip(this)">Ikan Nila</button>
+                <button class="chip-default ingredient-btn" data-name="ikan lele" onclick="toggleChip(this)">Ikan Lele</button>
+                <button class="chip-default ingredient-btn" data-name="udang" onclick="toggleChip(this)">Udang</button>
+                <button class="chip-default ingredient-btn" data-name="cumi" onclick="toggleChip(this)">Cumi-cumi</button>
+                <button class="chip-default ingredient-btn" data-name="daging kambing" onclick="toggleChip(this)">Daging Kambing</button>
+                <button class="chip-default ingredient-btn" data-name="sosis" onclick="toggleChip(this)">Sosis</button>
+                <button class="chip-default ingredient-btn" data-name="nugget" onclick="toggleChip(this)">Nugget</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accordion: Karbohidrat -->
+    <section class="bg-surface-container-low border-[1.5px] border-outline-variant/30 rounded-xl overflow-hidden shadow-sm category-section accordion-collapsed">
+        <button class="w-full px-sm py-4 flex justify-between items-center text-left focus:outline-none hover:bg-surface-container transition-colors" onclick="this.parentElement.classList.toggle('accordion-collapsed')">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">rice_bowl</span>
+                <h3 class="font-headline-sm text-[18px] text-on-surface">Karbohidrat</h3>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant accordion-icon">expand_more</span>
+        </button>
+        <div class="accordion-content">
+            <div class="px-sm pb-5 pt-2 flex flex-wrap gap-2 chip-container">
+                <button class="chip-default ingredient-btn" data-name="beras putih" onclick="toggleChip(this)">Beras Putih</button>
+                <button class="chip-default ingredient-btn" data-name="mie telur" onclick="toggleChip(this)">Mie Telur</button>
+                <button class="chip-default ingredient-btn" data-name="kentang" onclick="toggleChip(this)">Kentang</button>
+                <button class="chip-default ingredient-btn" data-name="ubi jalar" onclick="toggleChip(this)">Ubi Jalar</button>
+                <button class="chip-default ingredient-btn" data-name="pasta makaroni" onclick="toggleChip(this)">Pasta / Makaroni</button>
+                <button class="chip-default ingredient-btn" data-name="roti tawar" onclick="toggleChip(this)">Roti Tawar</button>
+                <button class="chip-default ingredient-btn" data-name="bihun" onclick="toggleChip(this)">Bihun</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accordion: Sayuran -->
+    <section class="bg-surface-container-low border-[1.5px] border-outline-variant/30 rounded-xl overflow-hidden shadow-sm category-section accordion-collapsed">
+        <button class="w-full px-sm py-4 flex justify-between items-center text-left focus:outline-none hover:bg-surface-container transition-colors" onclick="this.parentElement.classList.toggle('accordion-collapsed')">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">eco</span>
+                <h3 class="font-headline-sm text-[18px] text-on-surface">Sayur Mayur</h3>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant accordion-icon">expand_more</span>
+        </button>
+        <div class="accordion-content">
+            <div class="px-sm pb-5 pt-2 flex flex-wrap gap-2 chip-container">
+                <button class="chip-default ingredient-btn" data-name="wortel" onclick="toggleChip(this)">Wortel</button>
+                <button class="chip-default ingredient-btn" data-name="bayam" onclick="toggleChip(this)">Bayam</button>
+                <button class="chip-default ingredient-btn" data-name="brokoli" onclick="toggleChip(this)">Brokoli</button>
+                <button class="chip-default ingredient-btn" data-name="tomat" onclick="toggleChip(this)">Tomat</button>
+                <button class="chip-default ingredient-btn" data-name="daun bawang" onclick="toggleChip(this)">Daun Bawang</button>
+                <button class="chip-default ingredient-btn" data-name="sawi hijau" onclick="toggleChip(this)">Sawi Hijau</button>
+                <button class="chip-default ingredient-btn" data-name="kol" onclick="toggleChip(this)">Kol / Kubis</button>
+                <button class="chip-default ingredient-btn" data-name="kangkung" onclick="toggleChip(this)">Kangkung</button>
+                <button class="chip-default ingredient-btn" data-name="terong" onclick="toggleChip(this)">Terong</button>
+                <button class="chip-default ingredient-btn" data-name="buncis" onclick="toggleChip(this)">Buncis</button>
+                <button class="chip-default ingredient-btn" data-name="jagung manis" onclick="toggleChip(this)">Jagung Manis</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accordion: Seasoning -->
+    <section class="bg-surface-container-low border-[1.5px] border-outline-variant/30 rounded-xl overflow-hidden shadow-sm category-section accordion-collapsed">
+        <button class="w-full px-sm py-4 flex justify-between items-center text-left focus:outline-none hover:bg-surface-container transition-colors" onclick="this.parentElement.classList.toggle('accordion-collapsed')">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-tertiary-container">local_dining</span>
+                <h3 class="font-headline-sm text-[18px] text-on-surface">Bumbu & Seasoning</h3>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant accordion-icon">expand_more</span>
+        </button>
+        <div class="accordion-content">
+            <div class="px-sm pb-5 pt-2 flex flex-wrap gap-2 chip-container">
+                <button class="chip-default ingredient-btn" data-name="bawang putih" onclick="toggleChip(this)">Bawang Putih</button>
+                <button class="chip-default ingredient-btn" data-name="bawang merah" onclick="toggleChip(this)">Bawang Merah</button>
+                <button class="chip-default ingredient-btn" data-name="bawang bombay" onclick="toggleChip(this)">Bawang Bombay</button>
+                <button class="chip-default ingredient-btn" data-name="cabai rawit" onclick="toggleChip(this)">Cabai Rawit</button>
+                <button class="chip-default ingredient-btn" data-name="cabai merah" onclick="toggleChip(this)">Cabai Merah</button>
+                <button class="chip-default ingredient-btn" data-name="garam" onclick="toggleChip(this)">Garam</button>
+                <button class="chip-default ingredient-btn" data-name="gula pasir" onclick="toggleChip(this)">Gula Pasir</button>
+                <button class="chip-default ingredient-btn" data-name="gula merah" onclick="toggleChip(this)">Gula Merah</button>
+                <button class="chip-default ingredient-btn" data-name="kecap manis" onclick="toggleChip(this)">Kecap Manis</button>
+                <button class="chip-default ingredient-btn" data-name="saus sambal" onclick="toggleChip(this)">Saus Sambal</button>
+                <button class="chip-default ingredient-btn" data-name="saus tiram" onclick="toggleChip(this)">Saus Tiram</button>
+                <button class="chip-default ingredient-btn" data-name="santan" onclick="toggleChip(this)">Santan</button>
+                <button class="chip-default ingredient-btn" data-name="kemiri" onclick="toggleChip(this)">Kemiri</button>
+                <button class="chip-default ingredient-btn" data-name="serai" onclick="toggleChip(this)">Serai</button>
+                <button class="chip-default ingredient-btn" data-name="lengkuas" onclick="toggleChip(this)">Lengkuas</button>
+                <button class="chip-default ingredient-btn" data-name="jahe" onclick="toggleChip(this)">Jahe</button>
+                <button class="chip-default ingredient-btn" data-name="kunyit" onclick="toggleChip(this)">Kunyit</button>
+                <button class="chip-default ingredient-btn" data-name="kaldu bubuk" onclick="toggleChip(this)">Kaldu Bubuk</button>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- Modal Footer -->
+<div class="p-md border-t-[1.5px] border-secondary/10 flex justify-between items-center shrink-0 bg-surface-bright rounded-b-[28px] z-10">
+    <span class="text-sm font-bold text-primary bg-surface-container-high px-4 py-2 rounded-full" id="selected-count">0 bahan siap!</span>
+    <button class="px-8 py-3 rounded-[28px] bg-primary text-on-primary font-label-md text-label-md hover:bg-primary/90 transition-colors shadow-[0_4px_12px_rgba(28,20,9,0.15)] flex items-center gap-2 active:scale-95" onclick="saveAndFinish()">
+        Selesai & Mulai
+        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+    </button>
+</div>
+</div>
+</div>
+
+<script>
+        let count = 0;
+        let pendingBtnToSelect = null;
+
+        function capitalizeWords(str) {
+            if (!str) return '';
+            return str.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+        }
+
+        // Profile-based ingredient conflict checker
+        function checkIngredientConflict(item) {
+            // Load Diet Preferences
+            let dietPrefs = { halalOnly: false, vegetarian: false, glutenFree: false };
+            try {
+                const savedDiet = localStorage.getItem('user_diet');
+                if (savedDiet) dietPrefs = JSON.parse(savedDiet);
+            } catch (e) {
+                console.error(e);
+            }
+
+            // Load Allergies
+            let userAllergies = [];
+            try {
+                const savedAllergies = localStorage.getItem('user_allergies');
+                if (savedAllergies) userAllergies = JSON.parse(savedAllergies);
+            } catch (e) {
+                console.error(e);
+            }
+
+            // 1. Check Halal Only
+            if (dietPrefs.halalOnly) {
+                const nonHalalKeywords = ["babi", "arak", "alkohol", "rum", "angciu", "pork", "lard", "bacon", "minyak babi"];
+                if (nonHalalKeywords.some(keyword => item.toLowerCase().includes(keyword))) {
+                    return {
+                        hasConflict: true,
+                        type: 'halal',
+                        message: `Bahan "${capitalizeWords(item)}" mengandung unsur Non-Halal, sedangkan Anda mengaktifkan preferensi 'Halal Only' di Profil Anda.`
+                    };
+                }
+            }
+
+            // 2. Check Gluten Free
+            if (dietPrefs.glutenFree) {
+                const glutenKeywords = ["terigu", "gandum", "makaroni", "pasta", "mie", "roti", "tepung terigu"];
+                if (glutenKeywords.some(keyword => item.toLowerCase().includes(keyword))) {
+                    return {
+                        hasConflict: true,
+                        type: 'gluten',
+                        message: `Bahan "${capitalizeWords(item)}" mengandung Gluten, sedangkan Anda mengaktifkan preferensi 'Bebas Gluten' di Profil Anda.`
+                    };
+                }
+            }
+
+            // 3. Check Allergies
+            if (userAllergies.length > 0) {
+                if (userAllergies.some(allergy => allergy && item.toLowerCase().includes(allergy.toLowerCase()))) {
+                    return {
+                        hasConflict: true,
+                        type: 'allergy',
+                        message: `Bahan "${capitalizeWords(item)}" memicu reaksi Alergi Anda (${capitalizeWords(item)}) sesuai daftar pantangan di Profil Anda.`
+                    };
+                }
+            }
+
+            return { hasConflict: false };
+        }
+
+        function toggleChip(btn) {
+            const isSelected = btn.classList.contains('chip-selected');
+            
+            if (isSelected) {
+                // Deselect
+                btn.classList.remove('chip-selected');
+                btn.classList.add('chip-default');
+                // Remove checkmark
+                const check = btn.querySelector('.check-icon');
+                if (check) check.remove();
+                count--;
+                updateFinishButton();
+            } else {
+                const itemName = btn.getAttribute('data-name');
+                const conflict = checkIngredientConflict(itemName);
+                if (conflict.hasConflict) {
+                    pendingBtnToSelect = btn;
+                    const modal = document.getElementById('validation-warning-modal');
+                    const title = document.getElementById('warning-modal-title');
+                    const desc = document.getElementById('warning-modal-desc');
+
+                    if (modal && title && desc) {
+                        if (conflict.type === 'halal') {
+                            title.innerText = 'Konflik Diet Halal';
+                        } else if (conflict.type === 'gluten') {
+                            title.innerText = 'Konflik Bebas Gluten';
+                        } else {
+                            title.innerText = 'Peringatan Alergi Makanan';
+                        }
+                        desc.innerText = conflict.message;
+                        modal.classList.remove('hidden');
+                    }
+                } else {
+                    executeToggleSelect(btn);
+                }
+            }
+        }
+
+        function executeToggleSelect(btn) {
+            btn.classList.remove('chip-default');
+            btn.classList.add('chip-selected');
+            btn.insertAdjacentHTML('beforeend', '<span class="material-symbols-outlined text-[16px] ml-auto check-icon font-bold">check</span>');
+            count++;
+            updateFinishButton();
+        }
+
+        function confirmAddConflicting() {
+            if (pendingBtnToSelect) {
+                executeToggleSelect(pendingBtnToSelect);
+                pendingBtnToSelect = null;
+            }
+            closeWarningModal();
+        }
+
+        function closeWarningModal() {
+            const modal = document.getElementById('validation-warning-modal');
+            if (modal) modal.classList.add('hidden');
+            pendingBtnToSelect = null;
+        }
+
+        function updateFinishButton() {
+            document.getElementById('selected-count').innerText = `${count} bahan siap!`;
+            if(count > 0) {
+                document.getElementById('selected-count').classList.add('bg-primary-container', 'text-white');
+                document.getElementById('selected-count').classList.remove('bg-surface-container-high', 'text-primary');
+            } else {
+                document.getElementById('selected-count').classList.remove('bg-primary-container', 'text-white');
+                document.getElementById('selected-count').classList.add('bg-surface-container-high', 'text-primary');
+            }
+        }
+
+        function filterIngredients() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const sections = document.querySelectorAll('.category-section');
+            
+            sections.forEach(section => {
+                const buttons = section.querySelectorAll('.ingredient-btn');
+                let hasVisibleMatch = false;
+                
+                buttons.forEach(btn => {
+                    const name = btn.getAttribute('data-name');
+                    if (name.includes(query)) {
+                        btn.style.display = 'inline-flex';
+                        hasVisibleMatch = true;
+                    } else {
+                        btn.style.display = 'none';
+                    }
+                });
+                
+                // If there's a search query and a match in this section, expand it
+                if (query.length > 0 && hasVisibleMatch) {
+                    section.classList.remove('accordion-collapsed');
+                    section.style.display = 'block';
+                } else if (query.length > 0 && !hasVisibleMatch) {
+                    // Hide section entirely if no match inside
+                    section.style.display = 'none';
+                } else if (query.length === 0) {
+                    // Reset to default state
+                    section.style.display = 'block';
+                    // Optional: keep them expanded or collapse all but first
+                    // For now, let's just let them stay as they were manually toggled
+                }
+            });
+        }
+
+        function saveAndFinish() {
+            // Get all selected chips
+            const selectedChips = document.querySelectorAll('.chip-selected');
+            const ingredients = Array.from(selectedChips).map(chip => chip.getAttribute('data-name'));
+            
+            // Set flag in localStorage that onboarding is complete
+            localStorage.setItem('has_onboarded', 'true');
+            // Save ingredients
+            localStorage.setItem('user_ingredients', JSON.stringify(ingredients));
+            
+            // Navigate to home
+            window.location.href = 'beranda.html';
+        }
+
+        // Simple animation trigger for modal on load
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const modal = document.getElementById('modal-content');
+                if(modal) {
+                    modal.classList.add('modal-enter-active');
+                }
+            }, 50);
+        });
+    </script>
+    <!-- Custom Validation Warning Modal -->
+    <div id="validation-warning-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onclick="closeWarningModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="bg-surface-bright rounded-[28px] w-full max-w-sm p-6 relative z-10 shadow-[0_24px_48px_rgba(0,0,0,0.2)] border border-[#E94A47]/20 flex flex-col items-center text-center animate-scale-up">
+            <div class="w-16 h-16 rounded-full bg-[#FEE2E2] flex items-center justify-center text-[#E94A47] mb-4">
+                <span class="material-symbols-outlined text-[32px] fill">warning</span>
+            </div>
+            <h3 class="font-headline-sm text-lg font-bold text-primary mb-2" id="warning-modal-title">Konflik Preferensi</h3>
+            <p class="text-xs text-on-surface-variant leading-relaxed mb-6 font-body-md" id="warning-modal-desc">
+                Bahan ini tidak sesuai dengan preferensi diet atau pantangan alergi Anda di Profil.
+            </p>
+            <div class="flex gap-3 w-full">
+                <button id="warning-cancel-btn" class="flex-1 py-3 rounded-full border border-outline-variant text-on-surface hover:bg-surface-container transition-colors font-bold text-sm font-label-md" onclick="closeWarningModal()">
+                    Batal
+                </button>
+                <button id="warning-confirm-btn" class="flex-1 py-3 rounded-full bg-[#E94A47] text-white hover:bg-[#D93835] transition-colors font-bold text-sm font-label-md shadow-md" onclick="confirmAddConflicting()">
+                    Tetap Tambah
+                </button>
+            </div>
+        </div>
+    </div>
+</body></html>

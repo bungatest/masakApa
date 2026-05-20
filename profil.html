@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Profil Saya - MasakApa</title>
+    <!-- Tailwind CSS and custom assets -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:ital,wght@1,400&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#6e5b44",
+                        "inverse-on-surface": "#f2f0ed",
+                        "secondary-container": "#f5dcbe",
+                        "outline-variant": "#c4c8bf",
+                        "secondary-fixed": "#f8dec1",
+                        "surface-bright": "#fbf9f6",
+                        "tertiary-container": "#3c2100",
+                        "surface-container-low": "#f5f3f0",
+                        "inverse-primary": "#b9ccb3",
+                        "surface": "#fbf9f6",
+                        "on-background": "#1b1c1a",
+                        "tertiary-fixed-dim": "#ffb86b",
+                        "surface-container-high": "#eae8e5",
+                        "primary-container": "#1c2b1a",
+                        "surface-dim": "#dbdad7",
+                        "on-tertiary-container": "#c47f2c",
+                        "outline": "#747871",
+                        "secondary-fixed-dim": "#dbc3a6",
+                        "on-primary-fixed-variant": "#3b4b38",
+                        "on-tertiary-fixed": "#2c1700",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#55442e",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#30312f",
+                        "surface-container-highest": "#e4e2df",
+                        "on-surface-variant": "#444841",
+                        "background": "#fbf9f6",
+                        "primary-fixed-dim": "#b9ccb3",
+                        "on-primary-fixed": "#101f0f",
+                        "tertiary-fixed": "#ffdcbc",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e4e2df",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#1b1c1a",
+                        "on-primary-container": "#82937c",
+                        "primary": "#081607",
+                        "tertiary": "#200f00",
+                        "on-secondary-container": "#725f48",
+                        "on-tertiary-fixed-variant": "#683d00",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#efeeea",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#52634e",
+                        "primary-fixed": "#d5e8ce",
+                        "on-secondary-fixed": "#261907",
+                        "santan": "#F0EBE0",
+                        "jati-tua": "#3D2E1A"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["DM Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["DM Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #fbf9f6; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="text-on-surface font-body-md antialiased pb-32 md:pb-8 flex flex-col min-h-screen">
+
+    <!-- Top Navigation -->
+    <nav class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-secondary/10 shrink-0">
+        <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='beranda.html'">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMtd5D46DOJwfrfWtM6yrh3RPw2DeIbzIs6HEQ1qYdHwJ2-H8O-GyaYwxPmbQNa1fBzH-LNSVMcKbL7RjIhfCoi-6bcXLnbY9NTUY381lBg6QmFl4CAJxnyd2lj4vSjh_tHySUJYncAChkN6Jfw84mAAlE4x_C7nX8t6rVS9KrgOvRirQm3ayRrJF0HYDNE5FvPQvVczSulYylYm0-GwNCaHAe25rFJxNjP9mH5I9OulwMOEExalWHsccmdhwp2YhTYNDkYRAftkVj" alt="MasakApa" class="w-8 h-8 object-contain">
+                    <span class="font-headline-lg font-bold text-primary">MasakApa</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="beranda.html" class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-[14px]">Beranda</a>
+                    <a href="kulkas.html" class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-[14px]">Kulkas Saya</a>
+                    <a href="resep.html" class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-[14px]">Resep Saya</a>
+                    <a href="profil.html" class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-[14px]">Profil</a>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-3">
+                    <button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <!-- Small avatar click navigates to profile -->
+                    <a href="profil.html" class="w-10 h-10 rounded-full overflow-hidden border border-secondary/20 hover:scale-105 transition-all">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Avatar" class="w-full h-full object-cover">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 p-margin-mobile md:p-margin-desktop w-full max-w-4xl mx-auto mt-6">
+        
+        <!-- Profile Header Block -->
+        <div class="flex items-center gap-5 mb-10">
+            <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-outline-variant/30 shadow-md">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Avatar" class="w-full h-full object-cover">
+            </div>
+            <div>
+                <h1 class="font-headline-lg text-3xl font-bold text-primary flex items-center gap-2">
+                    Profil
+                </h1>
+                <p class="font-body-md text-on-surface-variant">Atur preferensi memasak dan identitas dapurmu.</p>
+            </div>
+        </div>
+
+        <div class="space-y-8">
+            
+            <!-- Identitas Dapur Section -->
+            <section class="bg-surface-bright rounded-[24px] p-6 md:p-8 shadow-[0_8px_24px_rgba(28,20,9,0.04)] border-[1.5px] border-tertiary-container/10">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="material-symbols-outlined text-primary text-[24px]">person</span>
+                    <h2 class="font-headline-md font-bold text-xl text-primary">Identitas Dapur</h2>
+                </div>
+
+                <div class="space-y-4 max-w-xl">
+                    <div>
+                        <label for="username-input" class="block text-sm font-bold text-primary mb-2 font-label-md">Nama Panggilan Anda</label>
+                        <div class="relative flex items-center">
+                            <input type="text" id="username-input" placeholder="Masukkan nama Anda (mis. Bunga)..." class="block w-full px-4 py-3 bg-surface-container-lowest border-[1.5px] border-outline-variant/50 rounded-xl leading-5 placeholder-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all font-body-md shadow-sm">
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-2 leading-relaxed">Nama ini akan digunakan untuk menyapa Anda di halaman Beranda.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Preferensi Diet Section -->
+            <section class="bg-surface-bright rounded-[24px] p-6 md:p-8 shadow-[0_8px_24px_rgba(28,20,9,0.04)] border-[1.5px] border-tertiary-container/10">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="material-symbols-outlined text-primary text-[24px]">restaurant</span>
+                    <h2 class="font-headline-md font-bold text-xl text-primary">Preferensi Diet</h2>
+                </div>
+
+                <!-- Preference Items Container -->
+                <div class="divide-y divide-outline-variant/30">
+                    
+                    <!-- Item 1: Halal Only -->
+                    <div class="flex justify-between items-center py-4 first:pt-0">
+                        <div>
+                            <h3 class="font-headline-sm font-bold text-[16px] text-primary">Halal Only</h3>
+                            <p class="text-xs text-on-surface-variant mt-0.5">Sembunyikan resep dengan bahan non-halal.</p>
+                        </div>
+                        <button id="toggle-halal" onclick="toggleDiet('halalOnly')" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out bg-surface-container-high focus:outline-none" role="switch">
+                            <span id="dot-halal" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                        </button>
+                    </div>
+
+                    <!-- Item 2: Vegetarian -->
+                    <div class="flex justify-between items-center py-4">
+                        <div>
+                            <h3 class="font-headline-sm font-bold text-[16px] text-primary">Vegetarian</h3>
+                            <p class="text-xs text-on-surface-variant mt-0.5">Hanya tampilkan resep tanpa daging.</p>
+                        </div>
+                        <button id="toggle-vegetarian" onclick="toggleDiet('vegetarian')" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out bg-surface-container-high focus:outline-none" role="switch">
+                            <span id="dot-vegetarian" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                        </button>
+                    </div>
+
+                    <!-- Item 3: Bebas Gluten -->
+                    <div class="flex justify-between items-center py-4 last:pb-0">
+                        <div>
+                            <h3 class="font-headline-sm font-bold text-[16px] text-primary">Bebas Gluten</h3>
+                            <p class="text-xs text-on-surface-variant mt-0.5">Hindari bahan yang mengandung gluten.</p>
+                        </div>
+                        <button id="toggle-gluten" onclick="toggleDiet('glutenFree')" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out bg-surface-container-high focus:outline-none" role="switch">
+                            <span id="dot-gluten" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alergi & Pantangan Section -->
+            <section class="bg-surface-bright rounded-[24px] p-6 md:p-8 shadow-[0_8px_24px_rgba(28,20,9,0.04)] border-[1.5px] border-tertiary-container/10">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="material-symbols-outlined text-primary text-[24px]">warning</span>
+                    <h2 class="font-headline-md font-bold text-xl text-primary">Alergi & Pantangan</h2>
+                </div>
+                
+                <p class="text-xs text-on-surface-variant mb-6 leading-relaxed">Tambahkan bahan yang ingin Anda hindari. Resep dengan bahan ini akan ditandai peringatan.</p>
+
+                <!-- Search/Add Input -->
+                <div class="relative flex items-center mb-6 max-w-xl">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-outline text-[20px]">search</span>
+                    </div>
+                    <input type="text" id="allergy-input" placeholder="Ketik nama bahan (mis. Kacang, Seafood)..." class="block w-full pl-11 pr-24 py-3 bg-surface-container-lowest border-[1.5px] border-outline-variant/50 rounded-xl leading-5 placeholder-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors font-body-md shadow-sm">
+                    <button onclick="addAllergy()" class="absolute right-2 bg-primary text-white font-bold text-xs py-2 px-5 rounded-lg hover:bg-primary/95 transition-colors active:scale-95">
+                        Tambah
+                    </button>
+                </div>
+
+                <!-- Active Chips Container -->
+                <div id="allergy-chips-container" class="flex flex-wrap gap-3">
+                    <!-- Chips dynamically injected here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-md border-t border-outline-variant/30 pb-safe shadow-[0_-4px_24px_rgba(28,20,9,0.05)]">
+        <div class="flex justify-around items-center px-2 pb-3 pt-2">
+            <a href="beranda.html" class="flex flex-col items-center justify-center w-16 group text-on-surface-variant hover:text-primary transition-colors">
+                <div class="w-14 h-8 rounded-full flex items-center justify-center mb-1">
+                    <span class="material-symbols-outlined">home</span>
+                </div>
+                <span class="font-medium text-[10px] font-label-md">Beranda</span>
+            </a>
+            <a href="kulkas.html" class="flex flex-col items-center justify-center w-16 group text-on-surface-variant hover:text-primary transition-colors">
+                <div class="w-14 h-8 rounded-full flex items-center justify-center mb-1">
+                    <span class="material-symbols-outlined">kitchen</span>
+                </div>
+                <span class="font-medium text-[10px] font-label-md">Kulkas</span>
+            </a>
+            <a href="resep.html" class="flex flex-col items-center justify-center w-16 group text-on-surface-variant hover:text-primary transition-colors">
+                <div class="w-14 h-8 rounded-full flex items-center justify-center mb-1">
+                    <span class="material-symbols-outlined">menu_book</span>
+                </div>
+                <span class="font-medium text-[10px] font-label-md">Resep</span>
+            </a>
+            <a href="profil.html" class="flex flex-col items-center justify-center w-16 group">
+                <div class="w-14 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary mb-1 transition-colors">
+                    <span class="material-symbols-outlined fill">person</span>
+                </div>
+                <span class="font-bold text-[10px] text-primary font-label-md">Profil</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Custom Premium Toast -->
+    <div id="toast-notification" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 z-[100] bg-primary text-white px-6 py-3.5 rounded-full shadow-lg flex items-center gap-2 text-xs font-bold font-label-md opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <span class="material-symbols-outlined text-[16px] text-green-400">check_circle</span>
+        <span id="toast-text">Berhasil!</span>
+    </div>
+
+    <script>
+        // State Management
+        let dietPreferences = {
+            halalOnly: false,
+            vegetarian: false,
+            glutenFree: false
+        };
+
+        let userAllergies = ["cabai", "kacang tanah"];
+
+        // Init page from LocalStorage
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load Username
+            const savedName = localStorage.getItem('user_name') || '';
+            const nameInput = document.getElementById('username-input');
+            if (nameInput) {
+                nameInput.value = savedName;
+                nameInput.addEventListener('input', (e) => {
+                    const newName = e.target.value;
+                    localStorage.setItem('user_name', newName);
+                });
+            }
+
+            // Load Diet
+            const savedDiet = localStorage.getItem('user_diet');
+            if (savedDiet) {
+                try {
+                    dietPreferences = JSON.parse(savedDiet);
+                } catch (e) {
+                    console.error("Error parsing user diet:", e);
+                }
+            }
+
+            // Load Allergies
+            const savedAllergies = localStorage.getItem('user_allergies');
+            if (savedAllergies) {
+                try {
+                    userAllergies = JSON.parse(savedAllergies);
+                } catch (e) {
+                    console.error("Error parsing allergies:", e);
+                }
+            } else {
+                localStorage.setItem('user_allergies', JSON.stringify(userAllergies));
+            }
+
+            // Apply to UI
+            renderDietUI();
+            renderAllergyChips();
+
+            // Setup enter key press on input
+            const input = document.getElementById('allergy-input');
+            if (input) {
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        addAllergy();
+                    }
+                });
+            }
+
+            // Check if user is in onboarding mode
+            const isOnboarding = !localStorage.getItem('has_onboarded');
+            if (isOnboarding) {
+                // 1. Hide the main navigation menu & action items
+                const navBar = document.querySelector('nav');
+                if (navBar) {
+                    // Replace with a beautiful simple onboarding nav
+                    navBar.innerHTML = `
+                        <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+                            <div class="flex justify-between items-center h-16 md:h-20">
+                                <div class="flex items-center gap-2">
+                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMtd5D46DOJwfrfWtM6yrh3RPw2DeIbzIs6HEQ1qYdHwJ2-H8O-GyaYwxPmbQNa1fBzH-LNSVMcKbL7RjIhfCoi-6bcXLnbY9NTUY381lBg6QmFl4CAJxnyd2lj4vSjh_tHySUJYncAChkN6Jfw84mAAlE4x_C7nX8t6rVS9KrgOvRirQm3ayRrJF0HYDNE5FvPQvVczSulYylYm0-GwNCaHAe25rFJxNjP9mH5I9OulwMOEExalWHsccmdhwp2YhTYNDkYRAftkVj" alt="MasakApa" class="w-8 h-8 object-contain">
+                                    <span class="font-headline-lg font-bold text-primary">MasakApa</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-secondary-container/50 px-3 py-1.5 rounded-full text-xs font-bold font-label-md text-[#3D2E1A]">
+                                    <span>Langkah 2 dari 3</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 2. Hide mobile bottom navigation bar
+                const bottomNav = document.querySelector('nav.md\\:hidden');
+                if (bottomNav) {
+                    bottomNav.style.setProperty('display', 'none', 'important');
+                    // Remove pb-32 so we don't have empty bottom space during onboarding
+                    document.body.classList.remove('pb-32');
+                    document.body.classList.add('pb-8');
+                }
+
+                // 3. Insert onboarding banner before the form content
+                const main = document.querySelector('main');
+                const formWrapper = main ? main.querySelector('.space-y-8') : null;
+                if (main && formWrapper) {
+                    const banner = document.createElement('div');
+                    banner.className = "bg-secondary-container/30 border border-secondary-container/50 rounded-[20px] p-5 mb-8 flex items-center gap-4 transition-all";
+                    banner.innerHTML = `
+                        <div class="w-12 h-12 bg-primary-container text-white rounded-xl flex items-center justify-center shrink-0 shadow-md">
+                            <span class="material-symbols-outlined fill text-2xl text-secondary-fixed">favorite</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold font-headline-sm text-primary text-base">Atur Preferensi Diet & Alergi</h3>
+                            <p class="text-xs text-on-surface-variant leading-relaxed font-body-md">Kami akan memfilter resep nusantara yang cocok dengan kebutuhan tubuhmu.</p>
+                        </div>
+                    `;
+                    main.insertBefore(banner, formWrapper);
+
+                    // 4. Add "Lanjutkan ke Tambah Bahan" button at the end of the form wrapper
+                    const actionContainer = document.createElement('div');
+                    actionContainer.className = "mt-10 mb-6 flex justify-end";
+                    actionContainer.innerHTML = `
+                        <button onclick="window.location.href='tambahbahan.html'" class="w-full sm:w-auto bg-primary text-white font-bold font-label-md py-4 px-8 rounded-full hover:bg-primary/95 transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg">
+                            <span>Lanjut ke Isi Kulkas</span>
+                            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                        </button>
+                    `;
+                    formWrapper.appendChild(actionContainer);
+                }
+            }
+        });
+
+        function capitalizeWords(str) {
+            return str.replace(/\b\w/g, char => char.toUpperCase());
+        }
+
+        // Render Slide Toggles based on state
+        function renderDietUI() {
+            Object.entries(dietPreferences).forEach(([key, val]) => {
+                let btnId, dotId;
+                if (key === 'halalOnly') { btnId = 'toggle-halal'; dotId = 'dot-halal'; }
+                if (key === 'vegetarian') { btnId = 'toggle-vegetarian'; dotId = 'dot-vegetarian'; }
+                if (key === 'glutenFree') { btnId = 'toggle-gluten'; dotId = 'dot-gluten'; }
+
+                const btn = document.getElementById(btnId);
+                const dot = document.getElementById(dotId);
+
+                if (btn && dot) {
+                    if (val) {
+                        btn.classList.remove('bg-surface-container-high');
+                        btn.classList.add('bg-primary-container'); // Warm primary color for active toggle
+                        dot.classList.remove('translate-x-0');
+                        dot.classList.add('translate-x-5');
+                    } else {
+                        btn.classList.remove('bg-primary-container');
+                        btn.classList.add('bg-surface-container-high');
+                        dot.classList.remove('translate-x-5');
+                        dot.classList.add('translate-x-0');
+                    }
+                }
+            });
+        }
+
+        // Toggle Diet Preference State
+        function toggleDiet(key) {
+            dietPreferences[key] = !dietPreferences[key];
+            localStorage.setItem('user_diet', JSON.stringify(dietPreferences));
+            renderDietUI();
+            
+            const labelMap = {
+                halalOnly: 'Preferensi Halal Only diperbarui!',
+                vegetarian: 'Preferensi Vegetarian diperbarui!',
+                glutenFree: 'Preferensi Bebas Gluten diperbarui!'
+            };
+            showToast(labelMap[key]);
+        }
+
+        // Render Allergy Chips in UI
+        function renderAllergyChips() {
+            const container = document.getElementById('allergy-chips-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            userAllergies.forEach(item => {
+                const chip = document.createElement('div');
+                chip.className = "inline-flex items-center gap-1.5 bg-red-50 text-red-700 border border-red-200/50 px-4 py-2 rounded-full font-label-md text-sm transition-all shadow-sm";
+                chip.innerHTML = `
+                    <span class="font-bold font-label-md">${capitalizeWords(item)}</span>
+                    <button onclick="removeAllergy('${item}')" class="flex items-center justify-center hover:bg-red-200/60 rounded-full w-5 h-5 transition-colors">
+                        <span class="material-symbols-outlined text-[14px] font-bold">close</span>
+                    </button>
+                `;
+                container.appendChild(chip);
+            });
+        }
+
+        // Add Allergy
+        function addAllergy() {
+            const input = document.getElementById('allergy-input');
+            if (!input) return;
+            const value = input.value.trim().toLowerCase();
+            
+            if (value === "") return;
+            
+            if (userAllergies.includes(value)) {
+                showToast(`"${capitalizeWords(value)}" sudah ada di daftar.`);
+                input.value = '';
+                return;
+            }
+
+            userAllergies.push(value);
+            localStorage.setItem('user_allergies', JSON.stringify(userAllergies));
+            renderAllergyChips();
+            showToast(`"${capitalizeWords(value)}" berhasil ditambahkan!`);
+            input.value = '';
+        }
+
+        // Remove Allergy
+        function removeAllergy(item) {
+            userAllergies = userAllergies.filter(i => i !== item);
+            localStorage.setItem('user_allergies', JSON.stringify(userAllergies));
+            renderAllergyChips();
+            showToast(`"${capitalizeWords(item)}" dihapus.`);
+        }
+
+        // Show Custom Premium Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastText = document.getElementById('toast-text');
+            if (toast && toastText) {
+                toastText.innerText = message;
+                toast.classList.remove('opacity-0', 'pointer-events-none');
+                toast.classList.add('translate-y-0');
+                toast.classList.remove('translate-y-4');
+                
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'pointer-events-none');
+                    toast.classList.remove('translate-y-0');
+                    toast.classList.add('translate-y-4');
+                }, 1600);
+            }
+        }
+    </script>
+</body>
+</html>

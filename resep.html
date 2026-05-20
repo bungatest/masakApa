@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Resep Saya - MasakApa</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:ital,wght@1,400&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#6e5b44",
+                      "inverse-on-surface": "#f2f0ed",
+                      "secondary-container": "#f5dcbe",
+                      "outline-variant": "#c4c8bf",
+                      "secondary-fixed": "#f8dec1",
+                      "surface-bright": "#fbf9f6",
+                      "tertiary-container": "#3c2100",
+                      "surface-container-low": "#f5f3f0",
+                      "inverse-primary": "#b9ccb3",
+                      "surface": "#fbf9f6",
+                      "on-background": "#1b1c1a",
+                      "tertiary-fixed-dim": "#ffb86b",
+                      "surface-container-high": "#eae8e5",
+                      "primary-container": "#1c2b1a",
+                      "surface-dim": "#dbdad7",
+                      "on-tertiary-container": "#c47f2c",
+                      "outline": "#747871",
+                      "secondary-fixed-dim": "#dbc3a6",
+                      "on-primary-fixed-variant": "#3b4b38",
+                      "on-tertiary-fixed": "#2c1700",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed-variant": "#55442e",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "inverse-surface": "#30312f",
+                      "surface-container-highest": "#e4e2df",
+                      "on-surface-variant": "#444841",
+                      "background": "#fbf9f6",
+                      "primary-fixed-dim": "#b9ccb3",
+                      "on-primary-fixed": "#101f0f",
+                      "tertiary-fixed": "#ffdcbc",
+                      "on-error-container": "#93000a",
+                      "surface-variant": "#e4e2df",
+                      "on-primary": "#ffffff",
+                      "on-surface": "#1b1c1a",
+                      "on-primary-container": "#82937c",
+                      "primary": "#081607",
+                      "tertiary": "#200f00",
+                      "on-secondary-container": "#725f48",
+                      "on-tertiary-fixed-variant": "#683d00",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#efeeea",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#52634e",
+                      "primary-fixed": "#d5e8ce",
+                      "on-secondary-fixed": "#261907",
+                      "santan": "#F0EBE0",
+                      "jati-tua": "#3D2E1A"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px",
+                      "chip": "22px"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "body-md": ["DM Sans"],
+                      "headline-sm": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "label-md": ["DM Sans"]
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        body { background-color: #fbf9f6; }
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+          font-variation-settings: 'FILL' 1;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Custom Checkbox for Shopping List */
+        .checklist-checkbox {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #c4c8bf; /* outline-variant */
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: transparent;
+            margin-top: 2px;
+        }
+        .checklist-checkbox:checked {
+            background-color: #1c2b1a; /* primary-container */
+            border-color: #1c2b1a;
+        }
+        .checklist-checkbox::after {
+            content: "check";
+            font-family: 'Material Symbols Outlined';
+            font-size: 16px;
+            color: white;
+            font-weight: bold;
+            display: none;
+        }
+        .checklist-checkbox:checked::after {
+            display: block;
+        }
+        
+        .checked-item-text {
+            text-decoration: line-through;
+            color: #747871; /* outline */
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-md antialiased pb-32 md:pb-8">
+
+    <!-- Top Navigation -->
+    <nav class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-secondary/10">
+        <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='beranda.html'">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMtd5D46DOJwfrfWtM6yrh3RPw2DeIbzIs6HEQ1qYdHwJ2-H8O-GyaYwxPmbQNa1fBzH-LNSVMcKbL7RjIhfCoi-6bcXLnbY9NTUY381lBg6QmFl4CAJxnyd2lj4vSjh_tHySUJYncAChkN6Jfw84mAAlE4x_C7nX8t6rVS9KrgOvRirQm3ayRrJF0HYDNE5FvPQvVczSulYylYm0-GwNCaHAe25rFJxNjP9mH5I9OulwMOEExalWHsccmdhwp2YhTYNDkYRAftkVj" alt="MasakApa" class="w-8 h-8 object-contain">
+                    <span class="font-headline-lg font-bold text-primary">MasakApa</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="beranda.html" class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-[14px]">Beranda</a>
+                    <a href="kulkas.html" class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-[14px]">Kulkas Saya</a>
+                    <a href="resep.html" class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-[14px]">Resep Saya</a>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-3">
+                    <button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <a href="profil.html" class="w-10 h-10 rounded-full overflow-hidden border border-secondary/20 hover:scale-105 transition-all flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Avatar" class="w-full h-full object-cover">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop pt-8">
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+            <h1 class="font-headline-lg text-3xl font-bold text-primary leading-tight">
+                Resep Saya
+            </h1>
+            
+            <!-- Segmented Control (Pill Tab Switcher) -->
+            <div class="bg-surface-container-high p-1 rounded-full flex w-full md:w-auto shadow-sm">
+                <button id="tab-tersimpan" class="flex-1 md:w-40 py-2.5 px-6 rounded-full text-center font-label-md transition-all duration-200 bg-surface text-primary shadow-sm font-bold" onclick="switchTab('tersimpan')">
+                    Tersimpan
+                </button>
+                <button id="tab-belanja" class="flex-1 md:w-40 py-2.5 px-6 rounded-full text-center font-label-md transition-all duration-200 text-on-surface-variant hover:text-primary" onclick="switchTab('belanja')">
+                    Daftar Belanja
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab Content: Tersimpan (Grid of Recipe Cards) -->
+        <div id="content-tersimpan" class="animate-fade-in block">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="saved-recipes-container">
+                <!-- Dynamic Content Injected via JS -->
+            </div>
+        </div>
+
+        <!-- Tab Content: Daftar Belanja (Checklist) -->
+        <div id="content-belanja" class="animate-fade-in hidden">
+            <div id="shopping-lists-container" class="space-y-6">
+                <!-- Dynamic Content Injected via JS -->
+            </div>
+
+            <!-- Action Area -->
+            <div class="flex gap-4 max-w-md mt-6">
+                <button class="flex-grow py-3.5 px-6 rounded-full bg-primary text-white font-bold font-label-md flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-transform" onclick="addCustomItemNote()">
+                    <span class="material-symbols-outlined text-[20px]">add</span>
+                    Catatan Belanja Lain
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-md border-t border-outline-variant/30 pb-safe shadow-[0_-4px_24px_rgba(28,20,9,0.05)]">
+        <div class="flex justify-around items-center px-2 pb-3 pt-2">
+            <a href="beranda.html" class="flex flex-col items-center justify-center w-16 group text-on-surface-variant hover:text-primary transition-colors">
+                <div class="w-14 h-8 rounded-full flex items-center justify-center mb-1">
+                    <span class="material-symbols-outlined">home</span>
+                </div>
+                <span class="font-medium text-[10px] font-label-md">Beranda</span>
+            </a>
+            <a href="kulkas.html" class="flex flex-col items-center justify-center w-16 group text-on-surface-variant hover:text-primary transition-colors">
+                <div class="w-14 h-8 rounded-full flex items-center justify-center mb-1">
+                    <span class="material-symbols-outlined">kitchen</span>
+                </div>
+                <span class="font-medium text-[10px] font-label-md">Kulkas</span>
+            </a>
+            <a href="resep.html" class="flex flex-col items-center justify-center w-16 group">
+                <div class="w-14 h-8 rounded-full bg-primary-container/10 flex items-center justify-center text-primary mb-1 transition-colors">
+                    <span class="material-symbols-outlined fill">menu_book</span>
+                </div>
+                <span class="font-bold text-[10px] text-primary font-label-md">Resep</span>
+            </a>
+            <a href="profil.html" class="flex flex-col items-center justify-center w-16 group text-on-surface-variant hover:text-primary transition-colors">
+                <div class="w-14 h-8 rounded-full flex items-center justify-center mb-1">
+                    <span class="material-symbols-outlined">person</span>
+                </div>
+                <span class="font-medium text-[10px] font-label-md">Profil</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        // Dynamic Recipes Database matching Beranda/Kulkas
+        // Mock Recipe Database (40 Premium Indonesian Recipes)
+        const mockRecipes = [
+            {
+                id: 1,
+                name: "Soto Ayam Lamongan",
+                img: "https://images.unsplash.com/photo-1627052994073-1cd8a5a4c95d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["ayam potong", "bawang putih", "bawang merah", "kunyit", "serai", "kol", "daun bawang", "telur ayam", "santan", "soun", "cabai rawit", "lengkuas"],
+                time: "45 Min",
+                rating: "4.8",
+                tag: "Tradisional",
+                desc: "Resep warisan keluarga dengan koya gurih dan kuah kuning yang segar.",
+                tags: ["Tradisional", "Berkuah"]
+            },
+            {
+                id: 2,
+                name: "Rendang Daging Sapi",
+                img: "https://images.unsplash.com/photo-1606787366850-de6330128bfc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["daging sapi", "santan", "bawang merah", "bawang putih", "cabai rawit", "serai", "lengkuas", "jahe", "daun salam", "kemiri", "cabai merah besar", "daun kunyit"],
+                time: "120 Min",
+                rating: "4.9",
+                tag: "Pedas & Kaya Rempah",
+                desc: "Bumbu meresap sempurna dengan teknik slow-cook tradisional Minang.",
+                tags: ["Tradisional", "Daging"]
+            },
+            {
+                id: 3,
+                name: "Ayam Bakar Taliwang",
+                img: "https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["ayam potong", "bawang putih", "bawang merah", "cabai rawit", "terasi", "garam", "madu"],
+                time: "50 Min",
+                rating: "4.7",
+                tag: "Spesial",
+                desc: "Kombinasi pedas menyengat khas Lombok dengan polesan madu manis.",
+                tags: ["Spesial", "Daging"]
+            },
+            {
+                id: 4,
+                name: "Tumis Sayur Sehat",
+                img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["wortel", "brokoli", "bawang putih", "garam", "saus tiram", "daun bawang"],
+                time: "10 Min",
+                rating: "4.5",
+                tag: "Sehat",
+                desc: "Hidangan sayuran renyah kaya vitamin untuk penyeimbang menu harian.",
+                tags: ["Sehat", "Sayuran"]
+            },
+            {
+                id: 5,
+                name: "Nasi Goreng Kampung",
+                img: "https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["beras putih", "telur ayam", "bawang merah", "bawang putih", "cabai rawit", "kecap manis", "garam"],
+                time: "15 Min",
+                rating: "4.9",
+                tag: "Cepat",
+                desc: "Nasi goreng klasik gurih dengan aroma khas bawang goreng yang melimpah.",
+                tags: ["Cepat", "Nasi"]
+            },
+            {
+                id: 6,
+                name: "Mie Goreng Jawa",
+                img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["mie telur", "telur ayam", "bawang merah", "bawang putih", "kol", "daun bawang", "kecap manis", "cabai rawit"],
+                time: "20 Min",
+                rating: "4.7",
+                tag: "Cepat",
+                desc: "Mie goreng basah kaya bumbu kemiri khas angkringan Yogyakarta.",
+                tags: ["Cepat", "Mie"]
+            },
+            {
+                id: 7,
+                name: "Sayur Asem Sunda",
+                img: "https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["labu siam", "kacang panjang", "jagung manis", "bawang merah", "bawang putih", "cabai rawit", "terasi", "daun salam", "lengkuas"],
+                time: "30 Min",
+                rating: "4.6",
+                tag: "Tradisional",
+                desc: "Kesegaran asam jawa asli dipadukan aneka sayur mayur tanah pasundan.",
+                tags: ["Tradisional", "Sayuran"]
+            },
+            {
+                id: 8,
+                name: "Opor Ayam Kuning",
+                img: "https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["ayam potong", "santan", "bawang putih", "bawang merah", "kunyit", "serai", "daun jeruk", "ketumbar", "lengkuas"],
+                time: "40 Min",
+                rating: "4.8",
+                tag: "Tradisional",
+                desc: "Hidangan wajib hari raya dengan kuah santan kuning kental gurih.",
+                tags: ["Tradisional", "Ayam"]
+            },
+            {
+                id: 9,
+                name: "Pepes Ikan Nila",
+                img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["ikan nila", "bawang merah", "bawang putih", "cabai rawit", "kunyit", "serai", "daun jeruk", "tomat", "garam"],
+                time: "45 Min",
+                rating: "4.6",
+                tag: "Tradisional",
+                desc: "Ikan bumbu kuning harum dibungkus daun pisang lalu dipanggang matang.",
+                tags: ["Tradisional", "Ikan"]
+            },
+            {
+                id: 10,
+                name: "Tahu Tempe Bacem",
+                img: "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["tahu putih", "tempe", "bawang merah", "bawang putih", "kecap manis", "daun salam", "lengkuas", "ketumbar"],
+                time: "35 Min",
+                rating: "4.5",
+                tag: "Tradisional",
+                desc: "Cita rasa manis legit khas Jawa Tengah yang meresap sempurna ke serat tahu.",
+                tags: ["Tradisional", "Protein"]
+            }
+        ];
+
+        // Retrieve dynamic SAVED_RECIPES array computed from localStorage safely
+        function getSavedRecipes() {
+            let savedRecipesList = [1, 2];
+            try {
+                const savedData = localStorage.getItem('saved_recipes');
+                if (savedData) {
+                    savedRecipesList = JSON.parse(savedData);
+                }
+                if (!Array.isArray(savedRecipesList)) {
+                    savedRecipesList = [1, 2];
+                }
+            } catch (e) {
+                console.error("Gagal memuat resep tersimpan:", e);
+                savedRecipesList = [1, 2];
+            }
+            return mockRecipes.filter(recipe => savedRecipesList.includes(recipe.id));
+        }
+
+        let customShoppingNotes = [];
+
+        function capitalizeWords(str) {
+            return str.replace(/\b\w/g, char => char.toUpperCase());
+        }
+
+        // UI Tab Switcher
+        function switchTab(tabName) {
+            const btnTersimpan = document.getElementById('tab-tersimpan');
+            const btnBelanja = document.getElementById('tab-belanja');
+            const contentTersimpan = document.getElementById('content-tersimpan');
+            const contentBelanja = document.getElementById('content-belanja');
+
+            // Reset classes
+            const inactiveClass = ['text-on-surface-variant', 'hover:text-primary', 'font-normal'];
+            const activeClass = ['bg-surface', 'text-primary', 'shadow-sm', 'font-bold'];
+
+            btnTersimpan.classList.remove(...activeClass);
+            btnTersimpan.classList.add(...inactiveClass);
+            btnBelanja.classList.remove(...activeClass);
+            btnBelanja.classList.add(...inactiveClass);
+
+            contentTersimpan.classList.add('hidden');
+            contentBelanja.classList.add('hidden');
+
+            // Apply Active Classes
+            if (tabName === 'tersimpan') {
+                btnTersimpan.classList.remove(...inactiveClass);
+                btnTersimpan.classList.add(...activeClass);
+                contentTersimpan.classList.remove('hidden');
+                renderSavedRecipes();
+            } else if (tabName === 'belanja') {
+                btnBelanja.classList.remove(...inactiveClass);
+                btnBelanja.classList.add(...activeClass);
+                contentBelanja.classList.remove('hidden');
+                renderShoppingList();
+            }
+        }
+
+        // Dynamic render of saved recipes cards
+        function renderSavedRecipes() {
+            const container = document.getElementById('saved-recipes-container');
+            if (!container) return;
+            container.innerHTML = '';
+            
+            let userIngredients = ["ayam potong", "beras putih", "kol", "bawang putih", "bawang merah", "cabai rawit", "serai"];
+            try {
+                const savedData = localStorage.getItem('user_ingredients');
+                if (savedData) {
+                    userIngredients = JSON.parse(savedData);
+                }
+                if (!Array.isArray(userIngredients)) {
+                    userIngredients = ["ayam potong", "beras putih", "kol", "bawang putih", "bawang merah", "cabai rawit", "serai"];
+                }
+            } catch (e) {
+                console.error("Gagal memuat bahan kulkas:", e);
+                userIngredients = ["ayam potong", "beras putih", "kol", "bawang putih", "bawang merah", "cabai rawit", "serai"];
+            }
+
+            // Load diet preferences safely
+            let dietPrefs = { halalOnly: false, vegetarian: false, glutenFree: false };
+            try {
+                const savedDiet = localStorage.getItem('user_diet');
+                if (savedDiet) dietPrefs = JSON.parse(savedDiet);
+            } catch (e) {
+                console.error("Gagal memuat preferensi diet:", e);
+            }
+
+            // Load allergies safely
+            let userAllergies = ["cabai", "kacang tanah"];
+            try {
+                const savedAllergies = localStorage.getItem('user_allergies');
+                if (savedAllergies) userAllergies = JSON.parse(savedAllergies);
+            } catch (e) {
+                console.error("Gagal memuat alergi:", e);
+            }
+
+            const savedList = getSavedRecipes();
+            
+            if (savedList.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-1 sm:col-span-2 lg:col-span-3 bg-surface-container-lowest border-[2px] border-dashed border-outline-variant/50 rounded-[20px] p-8 text-center flex flex-col items-center justify-center min-h-[260px] animate-fade-in">
+                        <span class="material-symbols-outlined text-[48px] text-outline mb-3">bookmark_border</span>
+                        <h4 class="font-headline-sm font-bold text-lg text-primary mb-1">Belum Ada Resep Tersimpan</h4>
+                        <p class="text-sm text-on-surface-variant max-w-sm">Eksplorasi beranda dan simpan resep favoritmu untuk menemukannya di sini.</p>
+                    </div>
+                `;
+                const exploreCard = `
+                    <div class="bg-surface-container-lowest rounded-[20px] overflow-hidden border-[2px] border-dashed border-outline-variant/50 flex flex-col items-center justify-center p-6 min-h-[340px] hover:bg-surface-container-low transition-all cursor-pointer mt-6" onclick="window.location.href='beranda.html'">
+                        <div class="w-14 h-14 bg-surface-container-high rounded-full flex items-center justify-center mb-4 text-on-surface-variant">
+                            <span class="material-symbols-outlined text-[32px]">search</span>
+                        </div>
+                        <h3 class="font-headline-sm font-bold text-lg text-primary mb-1 text-center">Cari Resep Baru</h3>
+                        <p class="text-sm text-on-surface-variant text-center font-body-md">Eksplorasi ribuan resep nusantara lainnya.</p>
+                    </div>
+                `;
+                container.innerHTML += exploreCard;
+                return;
+            }
+            
+            savedList.forEach(recipe => {
+                let matchScore = 0;
+                let matched = [];
+                recipe.ingredients.forEach(ing => {
+                    if (userIngredients.some(uIng => ing.toLowerCase().includes(uIng.toLowerCase()) || uIng.toLowerCase().includes(ing.toLowerCase()))) {
+                        matchScore++;
+                        matched.push(ing);
+                    }
+                });
+                
+                const relevance = Math.round((matchScore / recipe.ingredients.length) * 100);
+                const badgeColor = relevance > 50 ? 'bg-primary text-white border border-primary-container' : 'bg-surface-container-high text-on-surface-variant border border-outline-variant/30';
+                const iconType = relevance > 50 ? 'verified' : 'info';
+
+                // Check user allergies
+                let matchedAllergies = [];
+                if (userAllergies.length > 0) {
+                    recipe.ingredients.forEach(ing => {
+                        userAllergies.forEach(allergy => {
+                            if (allergy && ing.toLowerCase().includes(allergy.toLowerCase())) {
+                                if (!matchedAllergies.includes(allergy)) {
+                                    matchedAllergies.push(allergy);
+                                }
+                            }
+                        });
+                    });
+                }
+
+                let allergyWarningHTML = '';
+                if (matchedAllergies.length > 0) {
+                    allergyWarningHTML = `
+                    <div class="mt-2 mb-3 text-[10px] font-bold text-red-700 bg-red-50 border border-red-200/40 rounded-lg py-1.5 px-3 flex items-center gap-1.5 shrink-0 animate-pulse">
+                        <span class="material-symbols-outlined text-[13px] text-red-500 fill">warning</span>
+                        <span>Alergi: ${matchedAllergies.map(capitalizeWords).join(", ")}</span>
+                    </div>
+                    `;
+                }
+
+                // Check diet conflicts
+                let dietConflicts = [];
+                if (dietPrefs.halalOnly) {
+                    const isNonHalal = recipe.tags.some(t => t.toLowerCase().includes("non-halal")) || 
+                                       recipe.name.toLowerCase().includes("babi") ||
+                                       recipe.ingredients.some(ing => ing.toLowerCase().includes("babi"));
+                    if (isNonHalal) dietConflicts.push("Non-Halal");
+                }
+                if (dietPrefs.vegetarian) {
+                    const meatWords = ["ayam", "sapi", "kambing", "daging", "gurame", "bebek", "bakso", "ikan", "udang", "cumi", "lele", "tongkol", "nila"];
+                    const hasMeat = recipe.ingredients.some(ing => 
+                        meatWords.some(meat => ing.toLowerCase().includes(meat))
+                    ) || recipe.tags.some(tag => 
+                        ["ayam", "daging", "seafood", "ikan"].some(meat => tag.toLowerCase().includes(meat))
+                    );
+                    if (hasMeat) dietConflicts.push("Daging");
+                }
+                if (dietPrefs.glutenFree) {
+                    const glutenWords = ["terigu", "makaroni", "pasta", "mie", "roti", "gandum"];
+                    const hasGluten = recipe.ingredients.some(ing => 
+                        glutenWords.some(g => ing.toLowerCase().includes(g))
+                    );
+                    if (hasGluten) dietConflicts.push("Gluten");
+                }
+
+                let dietWarningHTML = '';
+                if (dietConflicts.length > 0) {
+                    dietWarningHTML = `
+                    <div class="mt-2 mb-3 text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200/40 rounded-lg py-1.5 px-3 flex items-center gap-1.5 shrink-0">
+                        <span class="material-symbols-outlined text-[13px] text-amber-600 fill">info</span>
+                        <span>Diet Konflik: ${dietConflicts.join(", ")}</span>
+                    </div>
+                    `;
+                }
+                
+                const card = `
+                    <div class="bg-surface-bright rounded-[20px] overflow-hidden border-[1.5px] border-tertiary-container/10 shadow-sm hover:shadow-md transition-all cursor-pointer group relative flex flex-col">
+                        <div class="relative aspect-[4/3] overflow-hidden shrink-0" onclick="window.location.href='cooking.html'">
+                            <img src="${recipe.img}" alt="${recipe.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            
+                            <!-- Toggle Save Action (Direct Remove from Resep Saya) -->
+                            <button class="absolute top-3 right-3 bg-surface-bright/90 backdrop-blur-sm p-2 rounded-full shadow-sm text-primary hover:scale-110 active:scale-95 transition-transform z-10 flex items-center justify-center" onclick="event.stopPropagation(); toggleSaveRecipe(${recipe.id})">
+                                <span class="material-symbols-outlined fill text-[20px]">bookmark</span>
+                            </button>
+
+                            <div class="absolute bottom-3 right-3 bg-primary/80 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1 text-white">
+                                <span class="material-symbols-outlined text-[14px]">schedule</span>
+                                <span class="text-xs font-medium font-label-md">${recipe.time}</span>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold tracking-wider text-secondary uppercase mb-2 block font-label-md">${recipe.tag || recipe.tags.join(" • ")}</span>
+                                <h3 class="font-headline-sm font-bold text-lg text-primary mb-1 leading-tight group-hover:text-tertiary transition-colors" onclick="window.location.href='cooking.html'">${recipe.name}</h3>
+                                <p class="text-sm text-on-surface-variant mb-4 line-clamp-2 font-body-md">${recipe.desc || 'Deskripsi resep premium khas nusantara.'}</p>
+                                
+                                <!-- Allergy and Diet Warning Tags -->
+                                ${allergyWarningHTML}
+                                ${dietWarningHTML}
+
+                                <!-- Relevance Badge -->
+                                <div class="mb-4 p-3 rounded-xl ${badgeColor} flex flex-col gap-1 transition-all">
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[16px]">${iconType}</span>
+                                        <span class="font-bold font-label-md text-sm">Match ${relevance}%</span>
+                                    </div>
+                                    <span class="text-xs opacity-90 font-label-md">
+                                        ${matched.length > 0 ? 'Bahan cocok: ' + matched.map(capitalizeWords).join(", ") : 'Tidak ada bahan cocok.'}
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <button class="w-full py-3 rounded-full bg-primary-container text-white font-bold font-label-md hover:bg-primary-container/90 transition-colors active:scale-95 shadow-sm flex items-center justify-center gap-1" onclick="window.location.href='cooking.html'">
+                                <span class="material-symbols-outlined text-[18px]">play_circle</span> Mulai Masak
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+            
+            // Add explore more card
+            const exploreCard = `
+                <div class="bg-surface-container-lowest rounded-[20px] overflow-hidden border-[2px] border-dashed border-outline-variant/50 flex flex-col items-center justify-center p-6 min-h-[340px] hover:bg-surface-container-low transition-all cursor-pointer" onclick="window.location.href='beranda.html'">
+                    <div class="w-14 h-14 bg-surface-container-high rounded-full flex items-center justify-center mb-4 text-on-surface-variant">
+                        <span class="material-symbols-outlined text-[32px]">search</span>
+                    </div>
+                    <h3 class="font-headline-sm font-bold text-lg text-primary mb-1 text-center">Cari Resep Baru</h3>
+                    <p class="text-sm text-on-surface-variant text-center font-body-md">Eksplorasi ribuan resep nusantara lainnya.</p>
+                </div>
+            `;
+            container.innerHTML += exploreCard;
+        }
+
+        // Dynamic render of missing ingredients
+        function renderShoppingList() {
+            const container = document.getElementById('shopping-lists-container');
+            if (!container) return;
+            container.innerHTML = '';
+            
+            let userIngredients = ["ayam potong", "beras putih", "kol", "bawang putih", "bawang merah", "cabai rawit", "serai"];
+            try {
+                const savedData = localStorage.getItem('user_ingredients');
+                if (savedData) {
+                    userIngredients = JSON.parse(savedData);
+                }
+                if (!Array.isArray(userIngredients)) {
+                    userIngredients = ["ayam potong", "beras putih", "kol", "bawang putih", "bawang merah", "cabai rawit", "serai"];
+                }
+            } catch (e) {
+                console.error("Gagal memuat bahan kulkas:", e);
+                userIngredients = ["ayam potong", "beras putih", "kol", "bawang putih", "bawang merah", "cabai rawit", "serai"];
+            }
+            
+            let totalSections = 0;
+            const savedList = getSavedRecipes();
+
+            savedList.forEach(recipe => {
+                const missing = recipe.ingredients.filter(ing => 
+                    !userIngredients.some(uIng => ing.toLowerCase().includes(uIng.toLowerCase()) || uIng.toLowerCase().includes(ing.toLowerCase()))
+                );
+                
+                if (missing.length === 0) return;
+                totalSections++;
+                
+                let listHTML = '';
+                missing.forEach(item => {
+                    listHTML += `
+                        <li class="transition-all duration-300">
+                            <label class="flex items-start gap-4 p-3 hover:bg-surface-container rounded-xl cursor-pointer transition-colors group">
+                                <input type="checkbox" class="checklist-checkbox" onchange="buyIngredient(this, '${item}')">
+                                <div class="flex-grow pt-0.5">
+                                    <span class="font-bold text-primary block group-hover:text-tertiary transition-colors label-text font-label-md text-base">${capitalizeWords(item)}</span>
+                                    <span class="text-xs text-on-surface-variant desc-text">Kekurangan bahan resep</span>
+                                </div>
+                            </label>
+                        </li>
+                    `;
+                });
+                
+                const section = document.createElement('div');
+                section.className = "bg-surface-bright rounded-[24px] p-6 shadow-[0_8px_24px_rgba(28,20,9,0.04)] border-[1.5px] border-tertiary-container/10 relative overflow-hidden transition-all duration-300";
+                section.innerHTML = `
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-error-container/30 rounded-bl-full -z-10"></div>
+                    <div class="flex justify-between items-center mb-5">
+                        <div>
+                            <h2 class="font-headline-md font-bold text-xl text-primary flex items-center gap-2">
+                                <span class="material-symbols-outlined text-error fill">shopping_basket</span>
+                                Kekurangan Bahan
+                            </h2>
+                            <p class="text-sm text-on-surface-variant mt-1 font-body-md">Untuk memasak <span class="font-bold text-primary">${recipe.name}</span></p>
+                        </div>
+                    </div>
+                    <ul class="space-y-1.5">
+                        ${listHTML}
+                    </ul>
+                `;
+                container.appendChild(section);
+            });
+
+            // Render custom note entries if any
+            if (customShoppingNotes.length > 0) {
+                const section = document.createElement('div');
+                section.className = "bg-surface-bright rounded-[24px] p-6 shadow-[0_8px_24px_rgba(28,20,9,0.04)] border-[1.5px] border-tertiary-container/10 relative overflow-hidden transition-all duration-300";
+                
+                let listHTML = '';
+                customShoppingNotes.forEach((note, idx) => {
+                    listHTML += `
+                        <li class="transition-all duration-300 flex items-center justify-between p-3 hover:bg-surface-container rounded-xl group">
+                            <div class="flex items-start gap-4">
+                                <span class="material-symbols-outlined text-outline mt-0.5">sticky_note_2</span>
+                                <div>
+                                    <span class="font-bold text-primary block label-text font-label-md text-base">${capitalizeWords(note)}</span>
+                                    <span class="text-xs text-outline block">Catatan Tambahan</span>
+                                </div>
+                            </div>
+                            <button onclick="deleteCustomNote(${idx})" class="text-outline hover:text-error transition-colors p-1 rounded-full">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </button>
+                        </li>
+                    `;
+                });
+
+                section.innerHTML = `
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-secondary-container/20 rounded-bl-full -z-10"></div>
+                    <div class="flex justify-between items-center mb-5">
+                        <div>
+                            <h2 class="font-headline-md font-bold text-xl text-primary flex items-center gap-2">
+                                <span class="material-symbols-outlined text-secondary fill">description</span>
+                                Catatan Belanja Kustom
+                            </h2>
+                            <p class="text-sm text-on-surface-variant mt-1 font-body-md">Item belanja tambahan Anda</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-1.5">
+                        ${listHTML}
+                    </ul>
+                `;
+                container.appendChild(section);
+                totalSections++;
+            }
+            
+            // Empty state
+            if (totalSections === 0) {
+                container.innerHTML = `
+                    <div class="bg-surface-bright rounded-[24px] p-8 text-center border-[1.5px] border-tertiary-container/10 flex flex-col items-center justify-center min-h-[240px] shadow-sm">
+                        <span class="material-symbols-outlined text-[48px] text-[#2E7D32] mb-3 fill">check_circle</span>
+                        <h4 class="font-headline-sm font-bold text-lg text-primary mb-1">Semua Bahan Lengkap!</h4>
+                        <p class="text-sm text-on-surface-variant max-w-sm">Kulkas Anda saat ini memiliki seluruh bahan yang dibutuhkan untuk semua resep tersimpan Anda.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Ticking item bought: adds to fridge state dynamically!
+        function buyIngredient(checkbox, item) {
+            if (checkbox.checked) {
+                const label = checkbox.closest('label');
+                const labelText = label.querySelector('.label-text');
+                const descText = label.querySelector('.desc-text');
+                
+                labelText.classList.add('checked-item-text');
+                descText.classList.add('checked-item-text');
+                
+                // Fetch saved data safely
+                let userIngredients = ["ayam potong", "beras putih", "kol", "bawang putih", "bawang merah", "cabai rawit", "serai"];
+                try {
+                    const savedData = localStorage.getItem('user_ingredients');
+                    if (savedData) {
+                        userIngredients = JSON.parse(savedData);
+                    }
+                    if (!Array.isArray(userIngredients)) {
+                        userIngredients = ["ayam potong", "beras putih", "kol", "bawang putih", "bawang merah", "cabai rawit", "serai"];
+                    }
+                } catch (e) {
+                    console.error("Gagal memuat bahan kulkas:", e);
+                    userIngredients = ["ayam potong", "beras putih", "kol", "bawang putih", "bawang merah", "cabai rawit", "serai"];
+                }
+                
+                if (!userIngredients.includes(item)) {
+                    userIngredients.push(item);
+                    localStorage.setItem('user_ingredients', JSON.stringify(userIngredients));
+                }
+                
+                showToast(`"${capitalizeWords(item)}" dibeli & dimasukkan ke Kulkas!`);
+                
+                // Visual slide-out delay before re-render
+                setTimeout(() => {
+                    const li = checkbox.closest('li');
+                    li.style.opacity = '0';
+                    li.style.transform = 'translateX(20px)';
+                    setTimeout(() => {
+                        renderShoppingList();
+                    }, 300);
+                }, 800);
+            }
+        }
+
+        // Show Toast Utility
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastText = document.getElementById('toast-text');
+            if (toast && toastText) {
+                toastText.innerText = message;
+                toast.classList.remove('opacity-0', 'pointer-events-none');
+                toast.classList.add('toast-active');
+                
+                setTimeout(() => {
+                    toast.classList.remove('toast-active');
+                    toast.classList.add('opacity-0', 'pointer-events-none');
+                }, 2200);
+            }
+        }
+
+        // Add Custom shopping item note
+        function addCustomItemNote() {
+            const item = prompt("Masukkan barang belanja tambahan:");
+            if (item && item.trim()) {
+                customShoppingNotes.push(item.trim());
+                showToast("Catatan belanja ditambahkan!");
+                renderShoppingList();
+            }
+        }
+
+        function deleteCustomNote(index) {
+            customShoppingNotes.splice(index, 1);
+            showToast("Catatan dihapus.");
+            renderShoppingList();
+        }
+
+        // Bookmark Toggle Saver Function
+        function toggleSaveRecipe(id) {
+            const savedData = localStorage.getItem('saved_recipes');
+            let savedRecipesList = savedData ? JSON.parse(savedData) : [1, 2];
+            
+            const index = savedRecipesList.indexOf(id);
+            const recipe = mockRecipes.find(r => r.id === id);
+            const recipeName = recipe ? recipe.name : 'Resep';
+
+            if (index > -1) {
+                savedRecipesList.splice(index, 1);
+                localStorage.setItem('saved_recipes', JSON.stringify(savedRecipesList));
+                showToast(`"${recipeName}" dikeluarkan dari Resep Saya.`);
+            } else {
+                savedRecipesList.push(id);
+                localStorage.setItem('saved_recipes', JSON.stringify(savedRecipesList));
+                showToast(`"${recipeName}" disimpan ke Resep Saya!`);
+            }
+            
+            // Re-render
+            renderSavedRecipes();
+            // If shopping tab is active it will be rendered when switched, but let's update it in the background
+            const contentBelanja = document.getElementById('content-belanja');
+            if (contentBelanja && !contentBelanja.classList.contains('hidden')) {
+                renderShoppingList();
+            }
+        }
+
+        // Initialize state
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSavedRecipes();
+        });
+    </script>
+    <!-- Micro-Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 z-[100] bg-primary text-white px-5 py-3 rounded-full shadow-lg flex items-center gap-2 text-xs font-bold font-label-md opacity-0 pointer-events-none transition-all duration-300">
+        <span class="material-symbols-outlined text-[16px]">check_circle</span>
+        <span id="toast-text">Berhasil!</span>
+    </div>
+</body>
+</html>

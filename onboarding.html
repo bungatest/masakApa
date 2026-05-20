@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MasakApa - Selamat Datang</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Lora:ital,wght@0,400..700;1,400..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#3c2100",
+                      "on-surface": "#1b1c1a",
+                      "inverse-surface": "#30312f",
+                      "surface-variant": "#e4e2df",
+                      "surface-container-high": "#eae8e5",
+                      "surface-container": "#efeeea",
+                      "on-background": "#1b1c1a",
+                      "on-secondary-fixed": "#261907",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#d5e8ce",
+                      "outline": "#747871",
+                      "on-tertiary-container": "#c47f2c",
+                      "tertiary": "#200f00",
+                      "on-primary-container": "#82937c",
+                      "inverse-primary": "#b9ccb3",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed": "#101f0f",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed": "#ffdcbc",
+                      "on-tertiary-fixed-variant": "#683d00",
+                      "on-tertiary-fixed": "#2c1700",
+                      "background": "#fbf9f6",
+                      "primary-fixed-dim": "#b9ccb3",
+                      "outline-variant": "#c4c8bf",
+                      "surface-dim": "#dbdad7",
+                      "surface-bright": "#fbf9f6",
+                      "on-surface-variant": "#444841",
+                      "surface-tint": "#52634e",
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#e4e2df",
+                      "secondary-container": "#f5dcbe",
+                      "on-secondary-container": "#725f48",
+                      "on-primary-fixed-variant": "#3b4b38",
+                      "surface": "#fbf9f6",
+                      "primary-container": "#1c2b1a",
+                      "secondary-fixed-dim": "#dbc3a6",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#f2f0ed",
+                      "tertiary-fixed-dim": "#ffb86b",
+                      "on-secondary-fixed-variant": "#55442e",
+                      "on-error-container": "#93000a",
+                      "surface-container-low": "#f5f3f0",
+                      "on-error": "#ffffff",
+                      "secondary": "#6e5b44",
+                      "primary": "#081607",
+                      "secondary-fixed": "#f8dec1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "unit": "8px",
+                      "sm": "16px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px",
+                      "lg": "40px",
+                      "xl": "64px",
+                      "md": "24px",
+                      "xs": "8px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "DM Sans"
+                      ],
+                      "body-lg": [
+                              "DM Sans"
+                      ],
+                      "display-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "accent-italic": [
+                              "Lora"
+                      ],
+                      "label-md": [
+                              "DM Sans"
+                      ],
+                      "headline-sm": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "accent-italic": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen md:h-screen md:min-h-0 flex flex-col font-body-md selection:bg-secondary-container selection:text-on-secondary-container overflow-x-hidden">
+<main class="flex-1 flex flex-col w-full relative max-w-md mx-auto md:max-w-7xl md:flex-row shadow-[0_8px_24px_rgba(28,20,9,0.08)] bg-surface border-x-[1.5px] border-outline-variant/20 md:my-0">
+<!-- Image Section (Top half on mobile, Left half on desktop) -->
+<section class="flex-1 w-full relative min-h-[300px] md:min-h-full">
+<div class="absolute inset-0 w-full h-full bg-cover bg-center md:rounded-r-[2rem]" data-alt="A warm, inviting, highly detailed photograph of a traditional Indonesian kitchen setting. Soft, natural sunlight streams through a wooden window, illuminating an array of fresh ingredients like turmeric, chili, and lemongrass arranged beautifully on a rustic wooden table. A traditional stone mortar and pestle sit prominently in the foreground. The lighting creates a cozy, nourishing atmosphere with earthy tones, deep greens, and warm yellows, perfectly reflecting an artisanal, handcrafted 'Warisan Dapur' aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBEGlKYodhPsXRhD5H-U7dwAN9Ar8p8f9nLWlqbvmoCOKWA6575O63mRyuvQBAJOMzwsM7LEcM4s4WPNcHUMZ_efgNM5Ssewyeqg_XDccxkK2PthmMcEjdTEE3UBFTCNxhBttt_Gm-bWhBDC38v35txRTqNNX5JV1XEz84zApnl99dudx55OLAeT_UR7-RUqDV-BkeZXn7O9fOrW3dpVB5vQrXmq1KEAwhbE1UZJMGOQUSjj3GzNVl7A6XdTSJG7FbNO1G4z3zNFnBs');">
+</div>
+<!-- Gradient Overlay for smooth transition on mobile -->
+<div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-surface to-transparent md:hidden"></div>
+<!-- Gradient Overlay for smooth transition on desktop -->
+<div class="hidden md:block absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-surface to-transparent"></div>
+</section>
+<!-- Content Section (Bottom half on mobile, Right half on desktop) -->
+<section class="shrink-0 flex flex-col justify-end md:justify-center items-center text-center p-margin-mobile md:p-xl md:w-[500px] bg-surface relative z-10 -mt-6 md:mt-0 rounded-t-[2rem] md:rounded-none">
+<div class="w-16 h-1.5 bg-surface-variant rounded-full mb-8 md:hidden"></div> <!-- Mobile drag handle visual -->
+<div class="flex flex-col items-center w-full max-w-sm mx-auto space-y-md">
+<!-- Brand Accent -->
+<div class="w-12 h-12 bg-secondary-container text-on-secondary-container rounded-xl flex items-center justify-center mb-xs transform -rotate-3 border-[1.5px] border-[#3D2E1A]/15 shadow-sm">
+<span class="material-symbols-outlined text-2xl fill-icon" data-icon="cooking" data-weight="fill">restaurant</span>
+</div>
+<!-- Text Content -->
+<div class="space-y-unit">
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">
+                        Selamat Datang di MasakApa
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-sm">
+                        Warisan resep nusantara dalam genggaman Anda.
+                    </p>
+</div>
+<!-- Spacer -->
+<div class="h-lg md:h-xl w-full"></div>
+<!-- Action Button -->
+<button class="w-full group relative flex items-center justify-center gap-unit bg-primary text-on-primary font-label-md text-label-md py-4 px-8 rounded-[28px] overflow-hidden transition-all duration-300 hover:bg-on-surface active:scale-[0.98] shadow-sm" type="button" onclick="window.location.href='pilihminat.html'">
+<span class="relative z-10">Mulai Perjalanan</span>
+<span class="material-symbols-outlined text-[20px] relative z-10 group-hover:translate-x-1 transition-transform duration-300" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Safe area spacing at bottom -->
+<div class="h-margin-mobile md:h-0"></div>
+</section>
+</main>
+</body></html>

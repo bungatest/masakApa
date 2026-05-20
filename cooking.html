@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Cooking Mode - Soto Ayam Lamongan</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Lora:ital,wght@1,400&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#6e5b44",
+                      "inverse-on-surface": "#f2f0ed",
+                      "secondary-container": "#f5dcbe",
+                      "outline-variant": "#c4c8bf",
+                      "secondary-fixed": "#f8dec1",
+                      "surface-bright": "#fbf9f6",
+                      "tertiary-container": "#3c2100",
+                      "surface-container-low": "#f5f3f0",
+                      "inverse-primary": "#b9ccb3",
+                      "surface": "#fbf9f6",
+                      "on-background": "#1b1c1a",
+                      "tertiary-fixed-dim": "#ffb86b",
+                      "surface-container-high": "#eae8e5",
+                      "primary-container": "#1c2b1a",
+                      "surface-dim": "#dbdad7",
+                      "on-tertiary-container": "#c47f2c",
+                      "outline": "#747871",
+                      "secondary-fixed-dim": "#dbc3a6",
+                      "on-primary-fixed-variant": "#3b4b38",
+                      "on-tertiary-fixed": "#2c1700",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed-variant": "#55442e",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "inverse-surface": "#30312f",
+                      "surface-container-highest": "#e4e2df",
+                      "on-surface-variant": "#444841",
+                      "background": "#fbf9f6",
+                      "primary-fixed-dim": "#b9ccb3",
+                      "on-primary-fixed": "#101f0f",
+                      "tertiary-fixed": "#ffdcbc",
+                      "on-error-container": "#93000a",
+                      "surface-variant": "#e4e2df",
+                      "on-primary": "#ffffff",
+                      "on-surface": "#1b1c1a",
+                      "on-primary-container": "#82937c",
+                      "primary": "#081607",
+                      "tertiary": "#200f00",
+                      "on-secondary-container": "#725f48",
+                      "on-tertiary-fixed-variant": "#683d00",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#efeeea",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#52634e",
+                      "primary-fixed": "#d5e8ce",
+                      "on-secondary-fixed": "#261907",
+                      "santan": "#F0EBE0",
+                      "jati-tua": "#3D2E1A"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "64px",
+                      "lg": "40px",
+                      "md": "24px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px",
+                      "unit": "8px",
+                      "sm": "16px",
+                      "gutter": "16px",
+                      "xs": "8px"
+              },
+              "fontFamily": {
+                      "body-md": ["DM Sans"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "headline-sm": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "accent-italic": ["Lora"],
+                      "body-lg": ["DM Sans"],
+                      "label-md": ["DM Sans"],
+                      "headline-md": ["Plus Jakarta Sans"]
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        .custom-border { border: 1.5px solid rgba(61, 46, 26, 0.15); }
+        .btn-primary {
+            background-color: #1C2B1A; color: #FDFAF5; border-radius: 28px; transition: all 0.2s;
+        }
+        .btn-primary:hover { background-color: #2a4128; }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-secondary {
+            border: 1.5px solid #3D2E1A; color: #3D2E1A; border-radius: 28px; transition: all 0.2s;
+        }
+        .btn-secondary:hover { background-color: rgba(61, 46, 26, 0.05); }
+        .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; border-color: rgba(61,46,26,0.3); color: rgba(61,46,26,0.5); }
+        .btn-finish {
+            background-color: #C47F2C; color: #fff; border-radius: 28px; transition: all 0.2s;
+        }
+        .btn-finish:hover { background-color: #a36923; }
+        
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Checkbox styling */
+        .check-item { cursor: pointer; }
+        .check-item.checked .circle-icon { color: #1C2B1A; font-variation-settings: 'FILL' 1; }
+        .check-item.checked .item-text { text-decoration: line-through; opacity: 0.7; }
+    </style>
+</head>
+<body class="bg-[#FDFAF5] text-on-surface font-body-md min-h-screen flex flex-col antialiased">
+    
+    <!-- Top Navigation Area -->
+    <header class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-20 w-full border-b-[1.5px] border-secondary/15 bg-[#FDFAF5] z-50 sticky top-0 shrink-0">
+        <div class="flex items-center gap-4">
+            <button aria-label="Exit Cooking Mode" class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95" onclick="exitCookingMode()">
+                <span class="material-symbols-outlined text-[28px] text-primary">close</span>
+            </button>
+            <div class="flex items-center gap-3">
+                <img alt="Logo MasakApa" class="w-8 h-8 rounded-full object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChg2NW1Igf5z8d4bbSfu7p8M2g4Kw4ppFqAHgzb9GNkQVOmUYLxQLBtQ6m2-G9cpC_W6YZ-hlYNd9tSRuHDLaUyLjBe8PAqdDrY-EqItI_k7gyvRcEfwLTEFFUnxdDfJ9rKIt12gIzcx1Jf6ftGRXteJRSBiRjcoow0Ygl27Jt3PbfZh1IhcRA0Imf9N295idmI9xELPk0bcR7BIpvMFOz3TITSBQof2P6ZzBr0Nx9ksrrkCernX6qgWRBSKHaqZJaN9h83tcLDFI7"/>
+                <div>
+                    <h1 class="font-headline-sm text-headline-sm text-primary leading-tight" id="recipe-title">Soto Ayam Lamongan</h1>
+                    <p class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[16px]">timer</span> <span id="time-left">45 Min</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <button aria-label="Settings" class="hidden md:flex items-center justify-center w-12 h-12 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant active:scale-95">
+            <span class="material-symbols-outlined">settings</span>
+        </button>
+    </header>
+
+    <!-- Main Content Canvas -->
+    <main class="flex-1 flex flex-col w-full max-w-[1280px] mx-auto overflow-hidden relative">
+        
+        <!-- Progress Bar -->
+        <div class="w-full bg-[#F0EBE0] h-2">
+            <div id="progress-bar" class="bg-[#1C2B1A] h-2 transition-all duration-500 ease-in-out" style="width: 0%;"></div>
+        </div>
+        
+        <div class="flex-1 flex flex-col md:flex-row p-margin-mobile md:p-margin-desktop gap-lg md:gap-xl overflow-y-auto">
+            
+            <!-- Left Column: Step Content -->
+            <section class="flex-1 flex flex-col justify-center max-w-3xl mx-auto md:mx-0 w-full">
+                <div class="mb-sm text-on-surface-variant flex items-center gap-2">
+                    <span id="step-indicator" class="font-label-md text-label-md tracking-wider uppercase text-secondary font-bold">Langkah 1 dari X</span>
+                </div>
+                
+                <h3 id="step-title" class="font-headline-sm text-2xl text-secondary mb-2">Siapkan Bahan Utama</h3>
+                <h2 id="step-instruction" class="font-display-lg text-3xl md:text-4xl lg:text-display-lg text-primary mb-lg leading-tight min-h-[140px]">
+                    <!-- Instruction goes here -->
+                </h2>
+                
+                <!-- Gambar/Video step masak dihilangkan atas permintaan pengguna -->
+            </section>
+            
+            <!-- Right Column: Sidebar / Ingredients Context -->
+            <aside class="w-full md:w-80 shrink-0 flex flex-col">
+                <div class="bg-[#F0EBE0] rounded-[14px] custom-border p-md h-full flex flex-col">
+                    <h3 class="font-headline-sm text-headline-sm text-primary mb-sm flex items-center gap-2">
+                        <span class="material-symbols-outlined">kitchen</span>
+                        Bahan disiapkan
+                    </h3>
+                    
+                    <ul id="ingredients-list" class="space-y-sm font-body-md text-body-md text-on-surface-variant flex-1 overflow-y-auto">
+                        <!-- Ingredients will be injected here -->
+                    </ul>
+                    
+                    <div class="mt-4 pt-4 border-t border-secondary/20 text-xs text-secondary/80 italic">
+                        Tips: Tap bahan di atas setelah Anda menyiapkannya agar tidak lupa!
+                    </div>
+                </div>
+            </aside>
+            
+        </div>
+        
+        <!-- Bottom Action Bar -->
+        <footer class="p-margin-mobile md:p-margin-desktop border-t-[1.5px] border-secondary/15 bg-[#FDFAF5] shrink-0">
+            <div class="flex items-center justify-between max-w-4xl mx-auto gap-4">
+                <button id="btn-prev" class="btn-secondary font-label-md text-label-md px-8 py-4 flex items-center justify-center gap-2 min-w-[140px] active:scale-95" onclick="prevStep()">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                    Sebelumnya
+                </button>
+                
+                <button id="btn-next" class="btn-primary font-label-md text-label-md px-10 py-4 flex items-center justify-center gap-2 flex-1 max-w-[280px] active:scale-95 shadow-[0_8px_24px_rgba(28,20,9,0.08)]" onclick="nextStep()">
+                    <span id="btn-next-text">Selanjutnya</span>
+                    <span id="btn-next-icon" class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+        </footer>
+    </main>
+    
+    <!-- Success Modal (Hidden initially) -->
+    <div id="success-modal" class="fixed inset-0 z-[100] bg-primary/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-surface-bright rounded-[28px] max-w-md w-full p-8 text-center shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="success-content">
+            <div class="w-24 h-24 bg-primary-container rounded-full flex items-center justify-center mx-auto mb-6">
+                <span class="material-symbols-outlined text-[48px] text-white">celebration</span>
+            </div>
+            <h2 class="font-display-lg text-3xl font-bold text-primary mb-2">Masakan Selesai!</h2>
+            <p id="success-modal-desc" class="text-on-surface-variant mb-8">Wah, selamat! Soto Ayam Lamongan Anda sudah siap disajikan. Bagikan hasil masakan Anda atau simpan ke resep favorit.</p>
+            
+            <div class="space-y-3">
+                <button class="w-full btn-primary py-4 font-bold text-[16px]" onclick="window.location.href='beranda.html'">Kembali ke Beranda</button>
+                <button class="w-full btn-secondary py-4 font-bold text-[16px]" onclick="window.location.href='resep.html'">Lihat Resep Saya</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Exit Confirmation Modal (Hidden initially) -->
+    <div id="exit-modal" class="fixed inset-0 z-[100] bg-primary/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-surface-bright rounded-[28px] max-w-md w-full p-8 text-center shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="exit-content">
+            <div class="w-16 h-16 bg-error/10 text-error rounded-full flex items-center justify-center mx-auto mb-5">
+                <span class="material-symbols-outlined text-[36px]">warning</span>
+            </div>
+            <h2 class="font-display-lg text-2xl font-bold text-primary mb-2">Keluar Mode Memasak?</h2>
+            <p class="text-on-surface-variant mb-6 text-sm leading-relaxed font-body-md">Apakah Anda yakin ingin keluar? Seluruh progres memasak Anda pada langkah ini akan hilang dan tidak dapat disimpan.</p>
+            
+            <div class="flex gap-3">
+                <button class="flex-grow btn-secondary py-3 font-bold text-[15px]" onclick="closeExitModal()">Batal</button>
+                <button class="flex-grow bg-error hover:bg-red-700 text-white font-bold text-[15px] rounded-full py-3 transition-colors" onclick="confirmExit()">Keluar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock Recipe Database (40 Premium Indonesian Recipes)
+        const mockRecipes = [
+            {
+                id: 1,
+                name: "Soto Ayam Lamongan",
+                img: "https://images.unsplash.com/photo-1627052994073-1cd8a5a4c95d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["ayam potong", "bawang putih", "bawang merah", "kunyit", "serai", "kol", "daun bawang", "telur ayam", "santan", "soun", "cabai rawit", "lengkuas"],
+                time: "45 Min",
+                rating: "4.8",
+                tags: ["Tradisional", "Berkuah"]
+            },
+            {
+                id: 2,
+                name: "Rendang Daging Sapi",
+                img: "https://images.unsplash.com/photo-1606787366850-de6330128bfc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["daging sapi", "santan", "bawang merah", "bawang putih", "cabai rawit", "serai", "lengkuas", "jahe", "daun salam", "kemiri", "cabai merah besar", "daun kunyit"],
+                time: "120 Min",
+                rating: "4.9",
+                tags: ["Tradisional", "Daging"]
+            },
+            {
+                id: 3,
+                name: "Ayam Bakar Taliwang",
+                img: "https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["ayam potong", "bawang putih", "bawang merah", "cabai rawit", "terasi", "garam", "madu"],
+                time: "50 Min",
+                rating: "4.7",
+                tags: ["Spesial", "Daging"]
+            },
+            {
+                id: 4,
+                name: "Tumis Sayur Sehat",
+                img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["wortel", "brokoli", "bawang putih", "garam", "saus tiram", "daun bawang"],
+                time: "10 Min",
+                rating: "4.5",
+                tags: ["Sehat", "Sayuran"]
+            },
+            {
+                id: 5,
+                name: "Nasi Goreng Kampung",
+                img: "https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["beras putih", "telur ayam", "bawang merah", "bawang putih", "cabai rawit", "kecap manis", "garam"],
+                time: "15 Min",
+                rating: "4.9",
+                tags: ["Cepat", "Nasi"]
+            },
+            {
+                id: 6,
+                name: "Mie Goreng Jawa",
+                img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["mie telur", "telur ayam", "bawang merah", "bawang putih", "kol", "daun bawang", "kecap manis", "cabai rawit"],
+                time: "20 Min",
+                rating: "4.7",
+                tags: ["Cepat", "Mie"]
+            },
+            {
+                id: 7,
+                name: "Sayur Asem Sunda",
+                img: "https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["labu siam", "kacang panjang", "jagung manis", "bawang merah", "bawang putih", "cabai rawit", "terasi", "daun salam", "lengkuas"],
+                time: "30 Min",
+                rating: "4.6",
+                tags: ["Tradisional", "Sayuran"]
+            },
+            {
+                id: 8,
+                name: "Opor Ayam Kuning",
+                img: "https://images.unsplash.com/photo-1562967914-608f82629710?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["ayam potong", "santan", "bawang putih", "bawang merah", "kunyit", "serai", "daun jeruk", "ketumbar", "lengkuas"],
+                time: "40 Min",
+                rating: "4.8",
+                tags: ["Tradisional", "Ayam"]
+            },
+            {
+                id: 9,
+                name: "Pepes Ikan Nila",
+                img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["ikan nila", "bawang merah", "bawang putih", "cabai rawit", "kunyit", "serai", "daun jeruk", "tomat", "garam"],
+                time: "45 Min",
+                rating: "4.6",
+                tags: ["Tradisional", "Ikan"]
+            },
+            {
+                id: 10,
+                name: "Tahu Tempe Bacem",
+                img: "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                ingredients: ["tahu putih", "tempe", "bawang merah", "bawang putih", "kecap manis", "daun salam", "lengkuas", "ketumbar"],
+                time: "35 Min",
+                rating: "4.5",
+                tags: ["Tradisional", "Protein"]
+            }
+        ];
+
+        function capitalizeWords(str) {
+            return str.replace(/\b\w/g, char => char.toUpperCase());
+        }
+
+        // URL Parser for Recipe ID
+        const urlParams = new URLSearchParams(window.location.search);
+        const recipeId = parseInt(urlParams.get('id')) || 1;
+        const activeRecipe = mockRecipes.find(r => r.id === recipeId) || mockRecipes[0];
+
+        // Dynamic Cooking Steps Builder
+        function getRecipeSteps(recipe) {
+            // Custom steps for Soto Ayam Lamongan (id: 1)
+            if (recipe.id === 1) {
+                return [
+                    {
+                        title: "Siapkan Bahan Utama",
+                        instruction: "Rebus ayam potong dengan air hingga empuk. Sambil menunggu rebusan, siapkan bumbu harum.",
+                        image: recipe.img,
+                        ingredients: [
+                            { name: "Ayam Potong", qty: "1/2 ekor, cuci bersih", checked: false },
+                            { name: "Serai & Daun Salam", qty: "Secukupnya", checked: false }
+                        ]
+                    },
+                    {
+                        title: "Tumis Bumbu Halus",
+                        instruction: "Tumis bumbu halus (bawang putih, bawang merah, kunyit) bersama serai hingga harum kekuningan.",
+                        image: "https://images.unsplash.com/photo-1548943487-a2e4f43b4859?auto=format&fit=crop&w=800&q=80",
+                        ingredients: [
+                            { name: "Bawang Putih", qty: "5 siung", checked: false },
+                            { name: "Bawang Merah", qty: "8 butir", checked: false },
+                            { name: "Kunyit", qty: "2 cm", checked: false }
+                        ]
+                    },
+                    {
+                        title: "Campur Bumbu & Sajikan",
+                        instruction: "Campurkan tumisan bumbu halus ke kaldu ayam. Tata soun, kol, telur ayam rebus, lalu siram kaldu panas.",
+                        image: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
+                        ingredients: [
+                            { name: "Soun & Kol", qty: "Secukupnya", checked: false },
+                            { name: "Telur Ayam", qty: "Rebus matang", checked: false },
+                            { name: "Santan", qty: "Sesuai selera", checked: false }
+                        ]
+                    }
+                ];
+            }
+
+            // Custom steps for Rendang Daging Sapi (id: 2)
+            if (recipe.id === 2) {
+                return [
+                    {
+                        title: "Siapkan Daging Sapi",
+                        instruction: "Potong daging sapi ukuran sedang seragam. Siapkan jahe, lengkuas, serai, kemiri, dan daun kunyit.",
+                        image: recipe.img,
+                        ingredients: [
+                            { name: "Daging Sapi", qty: "500 gr, potong dadu", checked: false },
+                            { name: "Jahe & Lengkuas", qty: "Memarkan", checked: false },
+                            { name: "Daun Kunyit & Serai", qty: "Secukupnya", checked: false }
+                        ]
+                    },
+                    {
+                        title: "Tumis Bumbu Halus & Masak",
+                        instruction: "Tumis bumbu halus (bawang merah, bawang putih, cabai rawit, kemiri, cabai merah besar) hingga harum.",
+                        image: "https://images.unsplash.com/photo-1548943487-a2e4f43b4859?auto=format&fit=crop&w=800&q=80",
+                        ingredients: [
+                            { name: "Cabai Merah & Rawit", qty: "Sesuai selera pedas", checked: false },
+                            { name: "Bawang Putih & Merah", qty: "Haluskan", checked: false },
+                            { name: "Kemiri", qty: "5 butir", checked: false }
+                        ]
+                    },
+                    {
+                        title: "Pematangan Slow-Cook",
+                        instruction: "Tuangkan santan sedikit demi sedikit. Masak dengan api kecil hingga santan menyusut kecokelatan gelap.",
+                        image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80",
+                        ingredients: [
+                            { name: "Santan Kelapa", qty: "1 Liter", checked: false }
+                        ]
+                    }
+                ];
+            }
+
+            // Dynamic Fallback steps generator for all other recipes
+            const half = Math.ceil(recipe.ingredients.length / 2);
+            const ingPart1 = recipe.ingredients.slice(0, half);
+            const ingPart2 = recipe.ingredients.slice(half);
+
+            return [
+                {
+                    title: `Siapkan Bahan Utama ${recipe.name}`,
+                    instruction: `Cuci bersih dan potong kecil bahan utama: ${ingPart1.map(capitalizeWords).join(", ")}.`,
+                    image: recipe.img,
+                    ingredients: ingPart1.map(ing => ({ name: capitalizeWords(ing), qty: "Secukupnya", checked: false }))
+                },
+                {
+                    title: `Tumis & Bumbui Hidangan`,
+                    instruction: `Panaskan wajan, tambahkan bumbu aromatik serta bahan pelengkap: ${ingPart2.map(capitalizeWords).join(", ")}.`,
+                    image: "https://images.unsplash.com/photo-1548943487-a2e4f43b4859?auto=format&fit=crop&w=800&q=80",
+                    ingredients: ingPart2.map(ing => ({ name: capitalizeWords(ing), qty: "Secukupnya", checked: false }))
+                },
+                {
+                    title: `Sajikan ${recipe.name} Hangat`,
+                    instruction: `Koreksi rasa hidangan, matikan kompor, lalu tata rapi ${recipe.name} di piring saji terbaik Anda.`,
+                    image: recipe.img,
+                    ingredients: []
+                }
+            ];
+        }
+
+        const recipeSteps = getRecipeSteps(activeRecipe);
+        let currentStep = 0;
+        const totalSteps = recipeSteps.length;
+
+        // Initialize UI
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dynamically set headers and descriptions
+            const cookingTitle = document.getElementById('cooking-recipe-title');
+            if (cookingTitle) cookingTitle.innerText = activeRecipe.name;
+            
+            const successDesc = document.getElementById('success-modal-desc');
+            if (successDesc) {
+                successDesc.innerHTML = `Wah, selamat! <strong>${activeRecipe.name}</strong> Anda sudah siap disajikan. Bagikan hasil masakan Anda atau simpan ke resep favorit.`;
+            }
+
+            renderStep();
+        });
+
+        function renderStep() {
+            const stepData = recipeSteps[currentStep];
+            
+            // Re-trigger animation
+            const instrEl = document.getElementById('step-instruction');
+            instrEl.classList.remove('fade-in');
+            void instrEl.offsetWidth; // trigger reflow
+            instrEl.classList.add('fade-in');
+
+            // Update texts
+            document.getElementById('step-indicator').innerText = `Langkah ${currentStep + 1} dari ${totalSteps}`;
+            document.getElementById('step-title').innerText = stepData.title;
+            document.getElementById('step-instruction').innerText = stepData.instruction;
+            const stepImg = document.getElementById('step-image');
+            if (stepImg) {
+                stepImg.src = stepData.image;
+            }
+            
+            // Update Progress Bar
+            const progress = ((currentStep + 1) / totalSteps) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            
+            // Calculate time left (dummy logic: 45 min total, minus 9 min per step)
+            const timeLeft = Math.max(0, 45 - (currentStep * 9));
+            document.getElementById('time-left').innerText = `${timeLeft} Min`;
+
+            // Update Ingredients Sidebar
+            const ingredientsList = document.getElementById('ingredients-list');
+            ingredientsList.innerHTML = '';
+            
+            if(stepData.ingredients.length === 0) {
+                ingredientsList.innerHTML = `<li class="p-4 text-center text-secondary/60 italic">Tidak ada penambahan bahan di langkah ini.</li>`;
+            } else {
+                stepData.ingredients.forEach((ing, idx) => {
+                    const li = document.createElement('li');
+                    li.className = `check-item flex items-start gap-3 p-3 rounded-lg hover:bg-surface-bright transition-colors custom-border bg-surface-bright/50 ${ing.checked ? 'checked' : ''}`;
+                    li.onclick = () => toggleIngredient(currentStep, idx, li);
+                    
+                    const iconType = ing.checked ? 'check_circle' : 'circle';
+                    const iconClass = ing.checked ? 'text-primary' : 'text-outline';
+                    
+                    li.innerHTML = `
+                        <span class="material-symbols-outlined mt-0.5 circle-icon transition-colors ${iconClass}">${iconType}</span>
+                        <div class="item-text transition-all">
+                            <span class="block font-medium text-primary">${ing.name}</span>
+                            <span class="text-sm opacity-80">${ing.qty}</span>
+                        </div>
+                    `;
+                    ingredientsList.appendChild(li);
+                });
+            }
+
+            // Update Buttons State
+            const btnPrev = document.getElementById('btn-prev');
+            if (currentStep === 0) {
+                btnPrev.disabled = true;
+            } else {
+                btnPrev.disabled = false;
+            }
+
+            const btnNext = document.getElementById('btn-next');
+            const btnNextText = document.getElementById('btn-next-text');
+            const btnNextIcon = document.getElementById('btn-next-icon');
+            
+            if (currentStep === totalSteps - 1) {
+                // Final Step
+                btnNext.className = "btn-finish font-label-md text-label-md px-10 py-4 flex items-center justify-center gap-2 flex-1 max-w-[280px] active:scale-95 shadow-lg";
+                btnNextText.innerText = "Selesai Memasak!";
+                btnNextIcon.innerText = "celebration";
+            } else {
+                // Normal Step
+                btnNext.className = "btn-primary font-label-md text-label-md px-10 py-4 flex items-center justify-center gap-2 flex-1 max-w-[280px] active:scale-95 shadow-[0_8px_24px_rgba(28,20,9,0.08)]";
+                btnNextText.innerText = "Selanjutnya";
+                btnNextIcon.innerText = "arrow_forward";
+            }
+        }
+
+        function toggleIngredient(stepIdx, ingIdx, liElement) {
+            const ing = recipeSteps[stepIdx].ingredients[ingIdx];
+            ing.checked = !ing.checked;
+            
+            // Update visual state immediately without full re-render
+            const icon = liElement.querySelector('.circle-icon');
+            if (ing.checked) {
+                liElement.classList.add('checked');
+                icon.innerText = 'check_circle';
+                icon.classList.remove('text-outline');
+                icon.classList.add('text-primary');
+            } else {
+                liElement.classList.remove('checked');
+                icon.innerText = 'circle';
+                icon.classList.remove('text-primary');
+                icon.classList.add('text-outline');
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                renderStep();
+            }
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps - 1) {
+                currentStep++;
+                renderStep();
+            } else {
+                // Finish Cooking logic
+                showSuccessModal();
+            }
+        }
+
+        function showSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            const content = document.getElementById('success-content');
+            
+            modal.classList.remove('hidden');
+            
+            // Small delay to trigger CSS transition
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function exitCookingMode() {
+            const modal = document.getElementById('exit-modal');
+            const content = document.getElementById('exit-content');
+            
+            modal.classList.remove('hidden');
+            
+            // Trigger transition
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeExitModal() {
+            const modal = document.getElementById('exit-modal');
+            const content = document.getElementById('exit-content');
+            
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function confirmExit() {
+            window.location.href = 'beranda.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>MasakApa - Memuat...</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fbf9f6; /* bg-surface */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+            color: #081607; /* primary */
+        }
+        .loader {
+            text-align: center;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(28, 43, 26, 0.1);
+            border-left-color: #1c2b1a;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    <script>
+        // Router untuk Demo/Mockup: Memastikan setiap peluncuran baru lewat index.html selalu memulai dari Onboarding
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hapus status onboarding lama agar demo selalu segar dan mulai dari awal
+            localStorage.removeItem('has_onboarded');
+            
+            setTimeout(() => {
+                // Selalu arahkan ke halaman onboarding utama
+                window.location.replace('onboarding.html');
+            }, 600); // Delay halus untuk efek transisi loader yang premium
+        });
+    </script>
+</head>
+<body>
+    <div class="loader">
+        <div class="spinner"></div>
+        <h2>Menyiapkan Dapur...</h2>
+    </div>
+</body>
+</html>
+
