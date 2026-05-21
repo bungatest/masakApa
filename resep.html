@@ -5,7 +5,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Resep Saya - MasakApa</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio"></script>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:ital,wght@1,400&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
     <script id="tailwind-config">
         tailwind.config = {
@@ -365,6 +365,19 @@
 
         // Retrieve dynamic SAVED_RECIPES array computed from localStorage safely
         function getSavedRecipes() {
+            // Load custom recipes
+            try {
+                const cr = localStorage.getItem('custom_recipes');
+                if (cr) {
+                    const parsedCR = JSON.parse(cr);
+                    parsedCR.forEach(cRecipe => {
+                        if (!mockRecipes.find(r => r.id === cRecipe.id)) {
+                            mockRecipes.push(cRecipe);
+                        }
+                    });
+                }
+            } catch (e) {}
+
             let savedRecipesList = [1, 2];
             try {
                 const savedData = localStorage.getItem('saved_recipes');
@@ -556,7 +569,7 @@
                 
                 const card = `
                     <div class="bg-surface-bright rounded-[20px] overflow-hidden border-[1.5px] border-tertiary-container/10 shadow-sm hover:shadow-md transition-all cursor-pointer group relative flex flex-col">
-                        <div class="relative aspect-[4/3] overflow-hidden shrink-0" onclick="window.location.href='cooking.html'">
+                        <div class="relative aspect-[4/3] overflow-hidden shrink-0" onclick="window.location.href='detailresep.html?id=${recipe.id}'">
                             <img src="${recipe.img}" alt="${recipe.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             
                             <!-- Toggle Save Action (Direct Remove from Resep Saya) -->
@@ -572,7 +585,7 @@
                         <div class="p-5 flex-grow flex flex-col justify-between">
                             <div>
                                 <span class="text-[10px] font-bold tracking-wider text-secondary uppercase mb-2 block font-label-md">${recipe.tag || recipe.tags.join(" • ")}</span>
-                                <h3 class="font-headline-sm font-bold text-lg text-primary mb-1 leading-tight group-hover:text-tertiary transition-colors" onclick="window.location.href='cooking.html'">${recipe.name}</h3>
+                                <h3 class="font-headline-sm font-bold text-lg text-primary mb-1 leading-tight group-hover:text-tertiary transition-colors" onclick="window.location.href='detailresep.html?id=${recipe.id}'">${recipe.name}</h3>
                                 <p class="text-sm text-on-surface-variant mb-4 line-clamp-2 font-body-md">${recipe.desc || 'Deskripsi resep premium khas nusantara.'}</p>
                                 
                                 <!-- Allergy and Diet Warning Tags -->
@@ -591,7 +604,7 @@
                                 </div>
                             </div>
                             
-                            <button class="w-full py-3 rounded-full bg-primary-container text-white font-bold font-label-md hover:bg-primary-container/90 transition-colors active:scale-95 shadow-sm flex items-center justify-center gap-1" onclick="window.location.href='cooking.html'">
+                            <button class="w-full py-3 rounded-full bg-primary-container text-white font-bold font-label-md hover:bg-primary-container/90 transition-colors active:scale-95 shadow-sm flex items-center justify-center gap-1" onclick="window.location.href='detailresep.html?id=${recipe.id}'">
                                 <span class="material-symbols-outlined text-[18px]">play_circle</span> Mulai Masak
                             </button>
                         </div>
@@ -777,18 +790,26 @@
             }
         }
 
+        let globalToastTimeout = null;
         // Show Toast Utility
         function showToast(message) {
             const toast = document.getElementById('toast-notification');
             const toastText = document.getElementById('toast-text');
             if (toast && toastText) {
+                if (globalToastTimeout) {
+                    clearTimeout(globalToastTimeout);
+                }
+                toast.classList.remove('toast-active');
+                void toast.offsetWidth;
+                
                 toastText.innerText = message;
                 toast.classList.remove('opacity-0', 'pointer-events-none');
                 toast.classList.add('toast-active');
                 
-                setTimeout(() => {
+                globalToastTimeout = setTimeout(() => {
                     toast.classList.remove('toast-active');
                     toast.classList.add('opacity-0', 'pointer-events-none');
+                    globalToastTimeout = null;
                 }, 2200);
             }
         }
@@ -841,7 +862,219 @@
         document.addEventListener('DOMContentLoaded', () => {
             renderSavedRecipes();
         });
+
+        // Add Recipe Feature Logic
+        function toggleAddRecipeModal(show) {
+            const modal = document.getElementById('add-recipe-modal');
+            const content = document.getElementById('add-recipe-content');
+            
+            if (show) {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    content.classList.remove('translate-y-full');
+                }, 10);
+            } else {
+                content.classList.add('translate-y-full');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        function addIngredientRow() {
+            const container = document.getElementById('ingredients-input-container');
+            const row = document.createElement('div');
+            row.className = "flex gap-2 items-center mb-2 animate-fade-in";
+            row.innerHTML = `
+                <input type="text" placeholder="Nama bahan (misal: Ayam)" class="flex-2 border border-outline-variant/50 rounded-lg p-2 text-sm focus:border-primary outline-none">
+                <input type="text" placeholder="Jumlah" class="flex-1 w-16 border border-outline-variant/50 rounded-lg p-2 text-sm focus:border-primary outline-none">
+                <select class="flex-1 border border-outline-variant/50 rounded-lg p-2 text-sm focus:border-primary outline-none">
+                    <option>gram</option><option>ml</option><option>sdm</option><option>buah</option><option>siung</option><option>secukupnya</option>
+                </select>
+                <button type="button" class="text-error" onclick="this.parentElement.remove()"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+            `;
+            container.appendChild(row);
+        }
+
+        function validateAndSaveRecipe() {
+            const titleInput = document.getElementById('input-recipe-title').value.trim();
+            const desc = document.getElementById('input-recipe-desc').value.trim();
+            const time = document.getElementById('input-recipe-time').value || 30;
+            
+            const rows = document.getElementById('ingredients-input-container').querySelectorAll('div.flex');
+            let extractedIngredients = [];
+            rows.forEach(r => {
+                const inputs = r.querySelectorAll('input');
+                if (inputs[0] && inputs[0].value.trim()) extractedIngredients.push(inputs[0].value.trim().toLowerCase());
+            });
+
+            if (!titleInput) {
+                showToast("Judul resep tidak boleh kosong!");
+                return;
+            }
+
+            if (extractedIngredients.length === 0) {
+                showToast("Mohon masukkan minimal 1 bahan makanan!");
+                return;
+            }
+
+            const btn = document.getElementById('btn-validate');
+            btn.innerHTML = `<span class="material-symbols-outlined animate-spin text-[18px]">sync</span> Memvalidasi NLP...`;
+            btn.disabled = true;
+
+            // Simulating NLP extraction & validation
+            setTimeout(() => {
+                btn.innerHTML = `Validasi Selesai (Kelayakan: 85%)`;
+                btn.classList.replace('bg-primary', 'bg-[#2E7D32]');
+                
+                setTimeout(() => {
+                    const newRecipe = {
+                        id: Date.now(),
+                        name: titleInput,
+                        img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80",
+                        ingredients: extractedIngredients,
+                        time: time + " Min",
+                        rating: "0.0",
+                        tags: ["Buatan Sendiri"],
+                        desc: desc || "Resep kreatif hasil racikan sendiri."
+                    };
+
+                    let customRecipes = [];
+                    try {
+                        const cr = localStorage.getItem('custom_recipes');
+                        if (cr) customRecipes = JSON.parse(cr);
+                    } catch(e){}
+                    
+                    customRecipes.push(newRecipe);
+                    localStorage.setItem('custom_recipes', JSON.stringify(customRecipes));
+                    
+                    // Auto-save to 'Resep Saya'
+                    let savedList = [];
+                    try {
+                        const sr = localStorage.getItem('saved_recipes');
+                        if (sr) savedList = JSON.parse(sr);
+                    } catch(e){}
+                    savedList.push(newRecipe.id);
+                    localStorage.setItem('saved_recipes', JSON.stringify(savedList));
+
+                    // Add to mockRecipes memory so it renders
+                    mockRecipes.push(newRecipe);
+
+                    toggleAddRecipeModal(false);
+                    showToast("Resep divalidasi dan diterbitkan!");
+                    
+                    // Reset input fields
+                    document.getElementById('input-recipe-title').value = '';
+                    document.getElementById('input-recipe-desc').value = '';
+                    document.getElementById('input-recipe-time').value = '';
+                    const container = document.getElementById('ingredients-input-container');
+                    container.innerHTML = `
+                        <div class="flex gap-2 items-center">
+                            <input type="text" placeholder="Nama bahan (Ayam)" class="flex-2 border border-outline-variant/50 rounded-lg p-2 text-sm focus:border-primary outline-none">
+                            <input type="number" placeholder="Jml" class="flex-1 w-16 border border-outline-variant/50 rounded-lg p-2 text-sm focus:border-primary outline-none">
+                            <select class="flex-1 border border-outline-variant/50 rounded-lg p-2 text-sm focus:border-primary outline-none">
+                                <option>gram</option><option>ml</option><option>sdm</option><option>buah</option><option>siung</option><option>secukupnya</option>
+                            </select>
+                        </div>
+                    `;
+
+                    renderSavedRecipes();
+                    
+                    btn.innerHTML = `Validasi & Terbitkan`;
+                    btn.classList.replace('bg-[#2E7D32]', 'bg-primary');
+                    btn.disabled = false;
+                }, 1500);
+            }, 1500);
+        }
     </script>
+
+    <!-- FAB for Adding Recipe -->
+    <div class="fixed bottom-[100px] right-6 md:right-12 z-40 flex items-center group">
+        <span class="mr-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-inverse-surface text-inverse-on-surface text-xs font-label-md px-3 py-1.5 rounded-lg whitespace-nowrap shadow-md pointer-events-none hidden md:block">
+            Tambah Resep Baru
+        </span>
+        <button aria-label="Tambah Resep Baru" onclick="toggleAddRecipeModal(true)" class="w-14 h-14 bg-primary text-white rounded-2xl shadow-[0_8px_24px_rgba(28,20,9,0.2)] flex items-center justify-center hover:scale-105 transition-transform active:scale-95 border-[1.5px] border-primary-container">
+            <span class="material-symbols-outlined text-[28px]">add</span>
+        </button>
+    </div>
+
+    <!-- Add Recipe Modal (Bottom Sheet) -->
+    <div id="add-recipe-modal" class="fixed inset-0 z-[100] bg-surface-variant/40 backdrop-blur-sm hidden flex items-end justify-center md:items-center">
+        <div class="absolute inset-0" onclick="toggleAddRecipeModal(false)"></div>
+        <div id="add-recipe-content" class="bg-surface-bright w-full md:max-w-2xl md:rounded-[28px] rounded-t-[28px] max-h-[90vh] overflow-hidden flex flex-col transform translate-y-full transition-transform duration-300 z-10 shadow-2xl relative">
+            <div class="px-6 py-4 border-b border-outline-variant/30 flex justify-between items-center bg-surface-bright shrink-0">
+                <h3 class="font-headline-sm font-bold text-lg text-primary">Buat Resep Baru</h3>
+                <button class="text-on-surface-variant hover:text-primary" onclick="toggleAddRecipeModal(false)">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto flex-1 space-y-6">
+                <!-- Info Peringatan NLP -->
+                <div class="bg-primary-container/5 border border-primary/10 rounded-xl p-4 flex gap-3 text-sm text-primary">
+                    <span class="material-symbols-outlined fill mt-0.5">smart_toy</span>
+                    <p><strong>Bantu AI Membaca Resepmu!</strong> Tuliskan nama bahan dengan standar agar kulkas bisa otomatis melacaknya.</p>
+                </div>
+
+                <div>
+                    <label class="block font-label-md text-sm font-bold text-primary mb-2">Judul Resep</label>
+                    <input type="text" id="input-recipe-title" class="w-full border border-outline-variant/50 rounded-xl p-3 text-sm focus:border-primary outline-none" placeholder="Misal: Tumis Kangkung Terasi Spesial">
+                </div>
+                
+                <div class="flex gap-4">
+                    <div class="flex-1">
+                        <label class="block font-label-md text-sm font-bold text-primary mb-2">Estimasi (Menit)</label>
+                        <input type="number" id="input-recipe-time" class="w-full border border-outline-variant/50 rounded-xl p-3 text-sm focus:border-primary outline-none" placeholder="30">
+                    </div>
+                    <div class="flex-1">
+                        <label class="block font-label-md text-sm font-bold text-primary mb-2">Porsi</label>
+                        <input type="number" class="w-full border border-outline-variant/50 rounded-xl p-3 text-sm focus:border-primary outline-none" placeholder="2">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-label-md text-sm font-bold text-primary mb-2">Cerita/Deskripsi Singkat</label>
+                    <textarea id="input-recipe-desc" class="w-full border border-outline-variant/50 rounded-xl p-3 text-sm focus:border-primary outline-none" rows="2" placeholder="Rahasia resep keluarga..."></textarea>
+                </div>
+
+                <!-- Bahan Terstruktur -->
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="font-label-md text-sm font-bold text-primary">Bahan-bahan (Terstruktur)</label>
+                        <button class="text-xs font-bold text-primary bg-surface-container py-1 px-2 rounded hover:bg-surface-container-high transition-colors" onclick="addIngredientRow()">+ Tambah Bahan</button>
+                    </div>
+                    <div id="ingredients-input-container" class="space-y-2">
+                        <div class="flex gap-2 items-center">
+                            <input type="text" placeholder="Nama bahan (Ayam)" class="flex-2 border border-outline-variant/50 rounded-lg p-2 text-sm focus:border-primary outline-none">
+                            <input type="number" placeholder="Jml" class="flex-1 w-16 border border-outline-variant/50 rounded-lg p-2 text-sm focus:border-primary outline-none">
+                            <select class="flex-1 border border-outline-variant/50 rounded-lg p-2 text-sm focus:border-primary outline-none">
+                                <option>gram</option><option>ml</option><option>sdm</option><option>buah</option><option>siung</option><option>secukupnya</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Langkah -->
+                <div>
+                    <label class="block font-label-md text-sm font-bold text-primary mb-2">Langkah Memasak</label>
+                    <div class="space-y-3">
+                        <div class="flex gap-3 items-start">
+                            <div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-xs font-bold text-primary shrink-0 mt-1">1</div>
+                            <textarea class="w-full border border-outline-variant/50 rounded-xl p-3 text-sm focus:border-primary outline-none" rows="2" placeholder="Panaskan minyak..."></textarea>
+                        </div>
+                    </div>
+                    <button class="mt-2 text-xs font-bold text-primary hover:underline">+ Tambah Langkah</button>
+                </div>
+
+            </div>
+            <div class="p-4 border-t border-outline-variant/30 bg-surface shrink-0">
+                <button id="btn-validate" class="w-full py-3.5 bg-primary text-white rounded-full font-bold font-label-md shadow-sm active:scale-95 transition-all flex items-center justify-center gap-2" onclick="validateAndSaveRecipe()">
+                    Validasi & Terbitkan
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Micro-Toast Notification -->
     <div id="toast-notification" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 z-[100] bg-primary text-white px-5 py-3 rounded-full shadow-lg flex items-center gap-2 text-xs font-bold font-label-md opacity-0 pointer-events-none transition-all duration-300">
         <span class="material-symbols-outlined text-[16px]">check_circle</span>

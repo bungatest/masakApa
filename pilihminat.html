@@ -5,7 +5,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>MasakApa - Profil & Preferensi</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio"></script>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:ital,wght@1,400&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
     <script id="tailwind-config">
         tailwind.config = {
@@ -229,19 +229,25 @@
             });
         });
 
+        let globalToastTimeout = null;
         function showToast(message) {
             const toast = document.getElementById('toast-notification');
             const toastText = document.getElementById('toast-text');
             if (toast && toastText) {
-                toastText.innerText = message;
-                toast.classList.remove('opacity-0', 'pointer-events-none');
-                toast.classList.add('translate-y-0');
-                toast.classList.remove('translate-y-4');
+                if (globalToastTimeout) {
+                    clearTimeout(globalToastTimeout);
+                }
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                void toast.offsetWidth;
                 
-                setTimeout(() => {
-                    toast.classList.add('opacity-0', 'pointer-events-none');
-                    toast.classList.remove('translate-y-0');
-                    toast.classList.add('translate-y-4');
+                toastText.innerText = message;
+                toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                toast.classList.add('opacity-100', 'translate-y-0');
+                
+                globalToastTimeout = setTimeout(() => {
+                    toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    globalToastTimeout = null;
                 }, 1600);
             }
         }

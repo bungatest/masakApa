@@ -4,7 +4,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>MasakApa - Setup Kulkas Awal</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Lora:ital,wght@1,400&amp;family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
@@ -83,7 +83,6 @@
               "fontFamily": {
                       "body-md": ["DM Sans"],
                       "body-lg": ["DM Sans"],
-                      "accent-italic": ["Lora"],
                       "headline-sm": ["Plus Jakarta Sans"],
                       "display-lg": ["Plus Jakarta Sans"],
                       "label-md": ["DM Sans"],
@@ -165,21 +164,13 @@
             <span class="material-symbols-outlined">arrow_back</span>
         </button>
     </div>
-    
-    <!-- Search Bar -->
-    <div class="relative w-full">
-        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-            <span class="material-symbols-outlined text-on-surface-variant">search</span>
-        </div>
-        <input type="text" id="search-input" class="block w-full pl-12 pr-4 py-3 border-[1.5px] border-outline-variant/50 rounded-xl leading-5 bg-surface-container-lowest placeholder-on-surface-variant/50 focus:outline-none focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors font-body-md" placeholder="Cari ratusan bahan makanan..." onkeyup="filterIngredients()">
-    </div>
 </div>
 
 <!-- Modal Body (Scrollable Accordions) -->
 <div class="p-md flex-1 overflow-y-auto space-y-4 bg-surface-container-lowest/50" id="ingredient-list">
     
     <!-- Accordion: Protein -->
-    <section class="bg-surface-container-low border-[1.5px] border-outline-variant/30 rounded-xl overflow-hidden shadow-sm category-section">
+    <section class="bg-surface-container-low border-[1.5px] border-outline-variant/30 rounded-xl overflow-hidden shadow-sm category-section accordion-collapsed">
         <button class="w-full px-sm py-4 flex justify-between items-center text-left focus:outline-none hover:bg-surface-container transition-colors" onclick="this.parentElement.classList.toggle('accordion-collapsed')">
             <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: 'FILL' 1;">set_meal</span>
@@ -292,7 +283,7 @@
 <!-- Modal Footer -->
 <div class="p-md border-t-[1.5px] border-secondary/10 flex justify-between items-center shrink-0 bg-surface-bright rounded-b-[28px] z-10">
     <span class="text-sm font-bold text-primary bg-surface-container-high px-4 py-2 rounded-full" id="selected-count">0 bahan siap!</span>
-    <button class="px-8 py-3 rounded-[28px] bg-primary text-on-primary font-label-md text-label-md hover:bg-primary/90 transition-colors shadow-[0_4px_12px_rgba(28,20,9,0.15)] flex items-center gap-2 active:scale-95" onclick="saveAndFinish()">
+    <button class="px-8 py-3 rounded-[28px] bg-primary text-on-primary font-label-md text-label-md hover:bg-primary/90 transition-all duration-200 shadow-[0_4px_12px_rgba(28,20,9,0.15)] flex items-center gap-2 active:scale-95 focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="saveAndFinish()">
         Selesai & Mulai
         <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
     </button>
@@ -438,39 +429,7 @@
             }
         }
 
-        function filterIngredients() {
-            const query = document.getElementById('search-input').value.toLowerCase();
-            const sections = document.querySelectorAll('.category-section');
-            
-            sections.forEach(section => {
-                const buttons = section.querySelectorAll('.ingredient-btn');
-                let hasVisibleMatch = false;
-                
-                buttons.forEach(btn => {
-                    const name = btn.getAttribute('data-name');
-                    if (name.includes(query)) {
-                        btn.style.display = 'inline-flex';
-                        hasVisibleMatch = true;
-                    } else {
-                        btn.style.display = 'none';
-                    }
-                });
-                
-                // If there's a search query and a match in this section, expand it
-                if (query.length > 0 && hasVisibleMatch) {
-                    section.classList.remove('accordion-collapsed');
-                    section.style.display = 'block';
-                } else if (query.length > 0 && !hasVisibleMatch) {
-                    // Hide section entirely if no match inside
-                    section.style.display = 'none';
-                } else if (query.length === 0) {
-                    // Reset to default state
-                    section.style.display = 'block';
-                    // Optional: keep them expanded or collapse all but first
-                    // For now, let's just let them stay as they were manually toggled
-                }
-            });
-        }
+
 
         function saveAndFinish() {
             // Get all selected chips

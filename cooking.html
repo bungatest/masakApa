@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Cooking Mode - Soto Ayam Lamongan</title>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Lora:ital,wght@1,400&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script id="tailwind-config">
@@ -85,7 +85,6 @@
                       "display-lg": ["Plus Jakarta Sans"],
                       "headline-sm": ["Plus Jakarta Sans"],
                       "headline-lg": ["Plus Jakarta Sans"],
-                      "accent-italic": ["Lora"],
                       "body-lg": ["DM Sans"],
                       "label-md": ["DM Sans"],
                       "headline-md": ["Plus Jakarta Sans"]
@@ -138,7 +137,7 @@
                 </div>
             </div>
         </div>
-        <button aria-label="Settings" class="hidden md:flex items-center justify-center w-12 h-12 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant active:scale-95">
+        <button aria-label="Settings" class="flex items-center justify-center w-12 h-12 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant active:scale-95" onclick="openSettingsModal()">
             <span class="material-symbols-outlined">settings</span>
         </button>
     </header>
@@ -202,19 +201,130 @@
             </div>
         </footer>
     </main>
-    
-    <!-- Success Modal (Hidden initially) -->
-    <div id="success-modal" class="fixed inset-0 z-[100] bg-primary/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="bg-surface-bright rounded-[28px] max-w-md w-full p-8 text-center shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="success-content">
-            <div class="w-24 h-24 bg-primary-container rounded-full flex items-center justify-center mx-auto mb-6">
-                <span class="material-symbols-outlined text-[48px] text-white">celebration</span>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-[100] bg-primary/80 backdrop-blur-sm hidden flex items-end justify-center md:items-center">
+        <div class="absolute inset-0" onclick="closeSettingsModal()"></div>
+        <div id="settings-content" class="bg-surface-bright w-full md:max-w-md md:rounded-[28px] rounded-t-[28px] p-6 shadow-2xl transform translate-y-full md:scale-95 md:translate-y-0 md:opacity-0 transition-all duration-300 relative z-10 flex flex-col max-h-[90vh]">
+            <div class="flex justify-between items-center mb-6 shrink-0">
+                <h2 class="font-headline-sm text-xl font-bold text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined">settings</span> Pengaturan Memasak
+                </h2>
+                <button class="text-on-surface-variant hover:text-primary active:scale-95" onclick="closeSettingsModal()">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
             </div>
-            <h2 class="font-display-lg text-3xl font-bold text-primary mb-2">Masakan Selesai!</h2>
-            <p id="success-modal-desc" class="text-on-surface-variant mb-8">Wah, selamat! Soto Ayam Lamongan Anda sudah siap disajikan. Bagikan hasil masakan Anda atau simpan ke resep favorit.</p>
             
+            <div class="overflow-y-auto pr-2 space-y-6 flex-1 custom-scrollbar">
+                
+                <!-- 1. Screen Wake Lock -->
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-primary font-label-md">Biar Layar Tetap Menyala</h3>
+                        <p class="text-xs text-on-surface-variant">Cegah layar mati saat memasak</p>
+                    </div>
+                    <button id="toggle-wakelock" onclick="toggleWakeLock()" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out bg-surface-container-high focus:outline-none" role="switch">
+                        <span id="dot-wakelock" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                    </button>
+                </div>
+
+                <!-- 2. Text Size -->
+                <div>
+                    <h3 class="font-bold text-primary font-label-md mb-3">Ukuran Teks Instruksi</h3>
+                    <div class="flex items-center gap-4 bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/30">
+                        <button class="w-10 h-10 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center active:scale-95 transition-all text-on-surface-variant" onclick="changeFontSize(-1)">
+                            <span class="material-symbols-outlined text-[20px]">text_decrease</span>
+                        </button>
+                        <div class="flex-1 text-center font-bold text-primary font-label-md" id="font-size-label">Sedang</div>
+                        <button class="w-10 h-10 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center active:scale-95 transition-all text-on-surface-variant" onclick="changeFontSize(1)">
+                            <span class="material-symbols-outlined text-[20px]">text_increase</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Timer Volume -->
+                <div>
+                    <h3 class="font-bold text-primary font-label-md mb-3">Volume Timer & Alert</h3>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-outline">volume_down</span>
+                        <input type="range" min="0" max="100" value="80" class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary">
+                        <span class="material-symbols-outlined text-outline">volume_up</span>
+                    </div>
+                </div>
+
+                <!-- 4. Hands-free Navigation -->
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-primary font-label-md flex items-center gap-1">Navigasi Suara <span class="bg-primary-container text-white text-[9px] px-1.5 py-0.5 rounded uppercase tracking-wider font-bold">Beta</span></h3>
+                        <p class="text-xs text-on-surface-variant">Ucapkan "Lanjut" atau "Kembali"</p>
+                    </div>
+                    <button id="toggle-voice" onclick="toggleVoice()" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out bg-surface-container-high focus:outline-none" role="switch">
+                        <span id="dot-voice" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                    </button>
+                </div>
+
+                <!-- 5. Step Layout Mode -->
+                <div>
+                    <h3 class="font-bold text-primary font-label-md mb-3">Format Tampilan Langkah</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-outline-variant/40 hover:bg-surface-container cursor-pointer transition-colors bg-primary-container/5 border-primary/20" id="label-focus-mode" onclick="setStepMode('focus')">
+                            <input type="radio" name="step-mode" value="focus" class="text-primary focus:ring-primary w-5 h-5" checked>
+                            <div>
+                                <span class="font-bold text-sm block text-primary">Satu per Satu (Focus Mode)</span>
+                                <span class="text-[11px] text-on-surface-variant">Fokus pada satu langkah saat memasak</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-outline-variant/40 hover:bg-surface-container cursor-pointer transition-colors" id="label-list-mode" onclick="setStepMode('list')">
+                            <input type="radio" name="step-mode" value="list" class="text-primary focus:ring-primary w-5 h-5">
+                            <div>
+                                <span class="font-bold text-sm block text-primary">Tampilkan Semua (List Mode)</span>
+                                <span class="text-[11px] text-on-surface-variant">Lihat seluruh instruksi sekaligus</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Success / Rating Modal (Hidden initially) -->
+    <div id="success-modal" class="fixed inset-0 z-[100] bg-primary/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-surface-bright rounded-[28px] max-w-md w-full p-6 md:p-8 text-center shadow-2xl transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] overflow-y-auto" id="success-content">
+            <div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center mx-auto mb-4 relative overflow-hidden">
+                <span class="material-symbols-outlined text-[40px] text-white z-10 animate-pulse">celebration</span>
+                <div class="absolute inset-0 bg-secondary/30 scale-150 animate-ping"></div>
+            </div>
+            <h2 class="font-display-lg text-2xl font-bold text-primary mb-2">Selamat! Masakan Selesai</h2>
+            <p id="success-modal-desc" class="text-on-surface-variant text-sm mb-6 font-body-md">Soto Ayam Lamongan Anda sudah siap. Bagaimana hasilnya?</p>
+            
+            <!-- Rating System -->
+            <div class="mb-6">
+                <p class="font-label-md text-sm text-primary mb-2 font-bold">Beri Penilaian</p>
+                <div class="flex justify-center gap-2" id="star-rating">
+                    <span class="material-symbols-outlined text-[36px] cursor-pointer text-outline-variant hover:text-[#F59E0B] transition-colors" data-value="1" onclick="setRating(1)">star</span>
+                    <span class="material-symbols-outlined text-[36px] cursor-pointer text-outline-variant hover:text-[#F59E0B] transition-colors" data-value="2" onclick="setRating(2)">star</span>
+                    <span class="material-symbols-outlined text-[36px] cursor-pointer text-outline-variant hover:text-[#F59E0B] transition-colors" data-value="3" onclick="setRating(3)">star</span>
+                    <span class="material-symbols-outlined text-[36px] cursor-pointer text-outline-variant hover:text-[#F59E0B] transition-colors" data-value="4" onclick="setRating(4)">star</span>
+                    <span class="material-symbols-outlined text-[36px] cursor-pointer text-outline-variant hover:text-[#F59E0B] transition-colors" data-value="5" onclick="setRating(5)">star</span>
+                </div>
+            </div>
+
+            <!-- Quick Feedback Tags -->
+            <div class="mb-6 text-left hidden" id="quick-feedback-section">
+                <p class="font-label-md text-sm text-primary mb-3 font-bold">Feedback Cepat (Opsional)</p>
+                <div class="flex flex-wrap gap-2">
+                    <button class="feedback-chip border border-outline-variant text-on-surface-variant px-3 py-1.5 rounded-full text-xs font-label-md transition-colors" onclick="toggleFeedbackChip(this)">Terlalu Asin</button>
+                    <button class="feedback-chip border border-outline-variant text-on-surface-variant px-3 py-1.5 rounded-full text-xs font-label-md transition-colors" onclick="toggleFeedbackChip(this)">Porsi Pas</button>
+                    <button class="feedback-chip border border-outline-variant text-on-surface-variant px-3 py-1.5 rounded-full text-xs font-label-md transition-colors" onclick="toggleFeedbackChip(this)">Sangat Enak</button>
+                    <button class="feedback-chip border border-outline-variant text-on-surface-variant px-3 py-1.5 rounded-full text-xs font-label-md transition-colors" onclick="toggleFeedbackChip(this)">Langkah Membingungkan</button>
+                    <button class="feedback-chip border border-outline-variant text-on-surface-variant px-3 py-1.5 rounded-full text-xs font-label-md transition-colors" onclick="toggleFeedbackChip(this)">Bahan Kurang Sesuai</button>
+                </div>
+            </div>
+
             <div class="space-y-3">
-                <button class="w-full btn-primary py-4 font-bold text-[16px]" onclick="window.location.href='beranda.html'">Kembali ke Beranda</button>
-                <button class="w-full btn-secondary py-4 font-bold text-[16px]" onclick="window.location.href='resep.html'">Lihat Resep Saya</button>
+                <button class="w-full btn-primary py-3.5 font-bold text-[15px]" id="submit-rating-btn" disabled onclick="submitRating()">Kirim Penilaian</button>
+                <button class="w-full text-on-surface-variant py-2 text-sm font-label-md hover:underline" onclick="window.location.href='beranda.html'">Lewati & Kembali ke Beranda</button>
             </div>
         </div>
     </div>
@@ -608,6 +718,180 @@
 
         function confirmExit() {
             window.location.href = 'beranda.html';
+        }
+
+        // Settings Modal Logic
+        function openSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            const content = document.getElementById('settings-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('translate-y-full', 'md:scale-95', 'md:opacity-0');
+            }, 10);
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            const content = document.getElementById('settings-content');
+            content.classList.add('translate-y-full', 'md:scale-95', 'md:opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // 1. Wake Lock
+        let wakeLock = null;
+        let isWakeLockEnabled = false;
+
+        async function toggleWakeLock() {
+            isWakeLockEnabled = !isWakeLockEnabled;
+            const btn = document.getElementById('toggle-wakelock');
+            const dot = document.getElementById('dot-wakelock');
+            
+            if (isWakeLockEnabled) {
+                btn.classList.replace('bg-surface-container-high', 'bg-primary-container');
+                dot.classList.replace('translate-x-0', 'translate-x-5');
+                try {
+                    if ('wakeLock' in navigator) {
+                        wakeLock = await navigator.wakeLock.request('screen');
+                    }
+                } catch (err) {
+                    console.log("Wake Lock error:", err);
+                }
+            } else {
+                btn.classList.replace('bg-primary-container', 'bg-surface-container-high');
+                dot.classList.replace('translate-x-5', 'translate-x-0');
+                if (wakeLock !== null) {
+                    wakeLock.release().then(() => { wakeLock = null; });
+                }
+            }
+        }
+
+        // 2. Text Size
+        let fontSizes = ['Kecil', 'Sedang', 'Besar', 'Sangat Besar'];
+        let fontClasses = [
+            'text-2xl md:text-3xl lg:text-3xl', 
+            'text-3xl md:text-4xl lg:text-display-lg', 
+            'text-4xl md:text-5xl lg:text-5xl', 
+            'text-5xl md:text-6xl lg:text-6xl'
+        ];
+        let currentFontIndex = 1; // Sedang
+
+        function changeFontSize(dir) {
+            currentFontIndex += dir;
+            if (currentFontIndex < 0) currentFontIndex = 0;
+            if (currentFontIndex >= fontSizes.length) currentFontIndex = fontSizes.length - 1;
+            
+            document.getElementById('font-size-label').innerText = fontSizes[currentFontIndex];
+            
+            const instructionEl = document.getElementById('step-instruction');
+            fontClasses.forEach(c => {
+                c.split(' ').forEach(cls => instructionEl.classList.remove(cls));
+            });
+            fontClasses[currentFontIndex].split(' ').forEach(cls => instructionEl.classList.add(cls));
+        }
+
+        // 4. Voice Navigation
+        let isVoiceEnabled = false;
+        function toggleVoice() {
+            isVoiceEnabled = !isVoiceEnabled;
+            const btn = document.getElementById('toggle-voice');
+            const dot = document.getElementById('dot-voice');
+            
+            if (isVoiceEnabled) {
+                btn.classList.replace('bg-surface-container-high', 'bg-primary-container');
+                dot.classList.replace('translate-x-0', 'translate-x-5');
+            } else {
+                btn.classList.replace('bg-primary-container', 'bg-surface-container-high');
+                dot.classList.replace('translate-x-5', 'translate-x-0');
+            }
+        }
+
+        // 5. Step Mode
+        function setStepMode(mode) {
+            const labelFocus = document.getElementById('label-focus-mode');
+            const labelList = document.getElementById('label-list-mode');
+            
+            if (mode === 'focus') {
+                labelFocus.classList.add('bg-primary-container/5', 'border-primary/20');
+                labelList.classList.remove('bg-primary-container/5', 'border-primary/20');
+            } else {
+                labelList.classList.add('bg-primary-container/5', 'border-primary/20');
+                labelFocus.classList.remove('bg-primary-container/5', 'border-primary/20');
+            }
+        }
+
+        let currentRating = 0;
+        let selectedChips = [];
+
+        function setRating(rating) {
+            currentRating = rating;
+            const stars = document.querySelectorAll('#star-rating span');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('text-outline-variant');
+                    star.classList.add('text-[#F59E0B]');
+                    star.style.fontVariationSettings = "'FILL' 1";
+                } else {
+                    star.classList.remove('text-[#F59E0B]');
+                    star.classList.add('text-outline-variant');
+                    star.style.fontVariationSettings = "'FILL' 0";
+                }
+            });
+
+            // Enable submit button
+            document.getElementById('submit-rating-btn').disabled = false;
+            
+            // Show quick feedback section
+            document.getElementById('quick-feedback-section').classList.remove('hidden');
+        }
+
+        function toggleFeedbackChip(btn) {
+            const val = btn.innerText;
+            if (selectedChips.includes(val)) {
+                selectedChips = selectedChips.filter(c => c !== val);
+                btn.classList.remove('bg-primary-container', 'text-white', 'border-primary-container');
+                btn.classList.add('border-outline-variant', 'text-on-surface-variant');
+            } else {
+                selectedChips.push(val);
+                btn.classList.remove('border-outline-variant', 'text-on-surface-variant');
+                btn.classList.add('bg-primary-container', 'text-white', 'border-primary-container');
+            }
+        }
+
+        function submitRating() {
+            if (currentRating === 0) return;
+            
+            const reviewData = {
+                recipeId: activeRecipe.id,
+                recipeName: activeRecipe.name,
+                rating: currentRating,
+                feedback: selectedChips,
+                date: new Date().toISOString()
+            };
+
+            // Save to localStorage
+            let reviews = [];
+            try {
+                const stored = localStorage.getItem('user_reviews');
+                if (stored) reviews = JSON.parse(stored);
+            } catch (e) { console.error(e); }
+            
+            // Remove previous rating if any
+            reviews = reviews.filter(r => r.recipeId !== activeRecipe.id);
+            reviews.push(reviewData);
+            
+            localStorage.setItem('user_reviews', JSON.stringify(reviews));
+
+            // Visual feedback before redirect
+            const btn = document.getElementById('submit-rating-btn');
+            btn.innerText = "Tersimpan!";
+            btn.classList.remove('btn-primary');
+            btn.classList.add('bg-green-700', 'text-white');
+
+            setTimeout(() => {
+                window.location.href = 'beranda.html';
+            }, 800);
         }
     </script>
 </body>
